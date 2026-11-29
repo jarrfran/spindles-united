@@ -218,7 +218,7 @@
             '</div>' + mwHTML(slugDate(p.fullUrl)) + '</div></article>';
         }).join('');
         dotsBox.innerHTML = posts.map(function (p, i) {
-          return '<button class="su-dot" type="button" aria-label="Story ' + (i + 1) + ': ' + esc(shortTitle(p.fullUrl, p.title)) + '"><span class="su-dot-fill"></span></button>';
+          return '<button class="su-dot' + (postVideo(p) ? ' su-dot-long' : '') + '" type="button" aria-label="Story ' + (i + 1) + ': ' + esc(shortTitle(p.fullUrl, p.title)) + '"><span class="su-dot-fill"></span></button>';
         }).join('');
         go(0);
       }
