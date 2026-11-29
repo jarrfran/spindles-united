@@ -1154,3 +1154,6 @@ body:has([data-su="stats"]) main [data-section-id="6a8d19ae65b29e0bb75cb3cd"]{di
 .su-slide-yt.is-playing{opacity:1}
 .su-slide-yt iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.18);border:0}
 .su-slide:not(.is-active) .su-slide-yt{opacity:0}
+.su-slide-fallback{opacity:0;transition:opacity .8s ease}
+.su-slide.su-yt-fallback .su-slide-fallback{opacity:1}
+.su-slide:has(.su-slide-yt){background:#0d0d0e}

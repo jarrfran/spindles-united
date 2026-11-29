@@ -108,11 +108,12 @@
     if (!box) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var save = navigator.connection && navigator.connection.saveData;
-    if (reduce || save) return;
+    if (reduce || save) { slide.classList.add('su-yt-fallback'); return; }
     var st = box._su || (box._su = {});
     if (!on) { if (st.ready) try { st.player.pauseVideo(); setTimeout(function () { try { st.player.seekTo(st.start, true); st.player.pauseVideo(); } catch (e) {} }, 1000); } catch (e) {} return; }
     if (st.player) { if (st.ready) try { st.player.playVideo(); } catch (e) {} return; }
     var mount = document.createElement('div'); box.appendChild(mount);
+    setTimeout(function () { if (!box.classList.contains('is-playing') && !st.played) slide.classList.add('su-yt-fallback'); }, 8000);
     loadYT().then(function (YT) {
       st.player = new YT.Player(mount, {
         videoId: box.getAttribute('data-yt'), host: 'https://www.youtube-nocookie.com',
@@ -125,7 +126,12 @@
             p.mute(); p.seekTo(st.start, true);
             if (slide.classList.contains('is-active')) p.playVideo(); else p.pauseVideo();
           },
-          onStateChange: function (e) { if (e.data === 1) box.classList.add('is-playing'); }
+          onStateChange: function (e) {
+            clearTimeout(st.show);
+            if (e.data === 1) st.show = setTimeout(function () { st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 1200);
+            else if (e.data !== 3) box.classList.remove('is-playing');
+          },
+          onError: function () { slide.classList.add('su-yt-fallback'); }
         }
       });
       var f = box.querySelector('iframe'); if (f) { f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true'); f.title = 'Video preview'; }
@@ -202,7 +208,7 @@
           var cat = (p.categories && p.categories[0]) || 'News';
           var photo = p.assetUrl ? '<img class="su-slide-img" src="' + p.assetUrl + '?format=2500w" alt=""' + (i ? ' loading="lazy"' : '') + '>' : '';
           var yt = postVideo(p);
-          if (yt) photo += '<div class="su-slide-yt" data-yt="' + yt + '" aria-hidden="true"></div>';
+          if (yt) photo = '<img class="su-slide-img su-slide-fallback" src="' + IMG + 'e4f24197-c744-4342-b3db-ba27f1fc9449/8-9-2026-match-185.jpg?format=2500w" alt="" loading="lazy"><div class="su-slide-yt" data-yt="' + yt + '" aria-hidden="true"></div>';
           return '<article class="su-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + n + '">' + photo +
             '<div class="su-slide-inner su-wrap"><div class="su-slide-copy">' +
             '<p class="su-slide-meta"><span class="su-tag">' + esc(cat) + '</span><time>' + fmtDate(p) + '</time></p>' +
