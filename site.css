@@ -1141,3 +1141,10 @@ body:has([data-su="stats"]) main [data-section-id="6a8d19ae65b29e0bb75cb3cd"]{di
 /* Keep numeric glyphs and icon slots on one shared center line. */
 .su-record-metrics .su-stat-value{display:block;font:inherit;line-height:1;font-variant-numeric:tabular-nums;color:inherit}.su-record-metrics>div>strong{min-height:32px;line-height:1}.su-record-metrics>div:nth-child(n+5)>strong{min-width:64px}.su-profile-secondary .su-record-metrics>div>strong{min-height:0;min-width:0}
 @media(max-width:680px){.su-record-metrics>div>strong{min-height:27px}.su-record-metrics>div:nth-child(n+5)>strong{min-width:51px}}
+
+/* Home: 2026 season recap video under standings and results */
+.su-season-recap{margin-top:clamp(36px,4vw,56px)}
+.su-season-recap-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.su-season-recap-title{margin:0;font-family:var(--su-display);font-weight:900;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--su-ink)}
+.su-season-recap .su-video{box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+@media(max-width:680px){.su-season-recap{margin-top:32px}.su-season-recap-head{margin-bottom:12px}.su-season-recap .su-video-play{width:64px;height:64px}}

@@ -344,7 +344,7 @@
         btn.addEventListener('click', function () {
           var f = document.createElement('iframe');
           f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-video') + '?autoplay=1&rel=0';
-          f.title = 'UPL Final live stream';
+          f.title = btn.getAttribute('data-title') || 'UPL Final live stream';
           f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
           f.allowFullscreen = true;
           btn.innerHTML = '';
