@@ -1148,3 +1148,9 @@ body:has([data-su="stats"]) main [data-section-id="6a8d19ae65b29e0bb75cb3cd"]{di
 .su-season-recap-title{margin:0;font-family:var(--su-display);font-weight:900;font-size:clamp(24px,2.6vw,32px);line-height:1.1;color:var(--su-ink)}
 .su-season-recap .su-video{box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
 @media(max-width:680px){.su-season-recap{margin-top:32px}.su-season-recap-head{margin-bottom:12px}.su-season-recap .su-video-play{width:64px;height:64px}}
+
+/* Home hero: muted YouTube preview behind a slide (fades in over the featured image once playing) */
+.su-slide-yt{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none;container-type:size;opacity:0;transition:opacity 1.2s ease}
+.su-slide-yt.is-playing{opacity:1}
+.su-slide-yt iframe{position:absolute;top:50%;left:50%;width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);transform:translate(-50%,-50%) scale(1.18);border:0}
+.su-slide:not(.is-active) .su-slide-yt{opacity:0}

@@ -36,7 +36,7 @@
   /* team -> [short name, crest] */
   var TEAMS = {"Spindles United": ["Spindles", "cbc79c09-185c-45df-b925-f429573953b9/Full-logo-new.png"], "Mohawk City FC": ["Mohawk City", "92d88561-7c3f-4f10-854b-e4e021f05d17/mohawk-low.png"], "Collar City FC": ["Collar City", "8e857a58-a781-4ec8-b1bc-fadc67a44d99/collar-low.png"], "Patroon United": ["Patroon", "3788360b-37f3-41aa-9052-88e7648bc80a/patroon-low.png"], "United Soccer Group": ["USG", "bdfd0d5b-433f-4129-aebe-5ff0a86df3ad/usg-low.png"], "Sacandaga Lakers": ["Lakers", "58224db6-2b8e-4c64-9f5d-8a231961c0d8/lakers-low.png"]};
   /* Short hero headlines per post; the full blog title shows underneath */
-  var SHORT = {"/news/8-9-2026-match": "Champions of Upstate", "/news/8-2-2026-match": "Back in the Final", "/news/7-26-2026-match": "Five Past the Lakers", "/news/7-17-2026-match": "A Point in the Push", "/news/7-12-2026-match": "Four Past the Leaders", "/news/6-28-2026-match": "Points Shared at Home", "/news/6-19-2026-match": "First Home Defeat", "/news/6-14-2026-match": "Last-Minute Winner", "/news/6-7-2026-match": "Another 1–0 at Home", "/news/5-29-2026-match": "Nine Men, First Win", "/news/5-22-2026-match": "Battle Across the Hudson", "/news/5-17-2026-match": "A Tough UPL Debut"};
+  var SHORT = {"/news/2026-spindles-recap": "The 2026 Recap", "/news/8-9-2026-match": "Champions of Upstate", "/news/8-2-2026-match": "Back in the Final", "/news/7-26-2026-match": "Five Past the Lakers", "/news/7-17-2026-match": "A Point in the Push", "/news/7-12-2026-match": "Four Past the Leaders", "/news/6-28-2026-match": "Points Shared at Home", "/news/6-19-2026-match": "First Home Defeat", "/news/6-14-2026-match": "Last-Minute Winner", "/news/6-7-2026-match": "Another 1–0 at Home", "/news/5-29-2026-match": "Nine Men, First Win", "/news/5-22-2026-match": "Battle Across the Hudson", "/news/5-17-2026-match": "A Tough UPL Debut"};
 
   var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -81,6 +81,58 @@
     return new Date(p.publishOn || p.addedOn).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
+  /* ---------- Hero video previews ----------
+     A post whose body holds a YouTube video plays a muted ~18s clip from a random point
+     in the middle of the video behind its hero slide. The featured image shows until it plays. */
+  var HERO_VIDEOS = { '/news/2026-spindles-recap': 'fYVEUpYHzfE' };
+  function postVideo(p) {
+    var path = (p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '');
+    if (HERO_VIDEOS[path]) return HERO_VIDEOS[path];
+    var m = String(p.body || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    return m ? m[1] : '';
+  }
+  var ytReady;
+  function loadYT() {
+    if (!ytReady) ytReady = new Promise(function (resolve) {
+      if (window.YT && window.YT.Player) { resolve(window.YT); return; }
+      var prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = function () { if (prev) try { prev(); } catch (e) {} resolve(window.YT); };
+      var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.async = true; document.head.appendChild(s);
+    });
+    return ytReady;
+  }
+  function heroVideo(slide, on) {
+    var box = slide.querySelector('.su-slide-yt');
+    if (!box) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (reduce || save) return;
+    var st = box._su || (box._su = {});
+    if (!on) { if (st.player && st.player.pauseVideo) try { st.player.pauseVideo(); } catch (e) {} return; }
+    if (st.player) { if (st.ready) try { st.player.seekTo(st.start, true); st.player.playVideo(); } catch (e) {} return; }
+    var mount = document.createElement('div'); box.appendChild(mount);
+    loadYT().then(function (YT) {
+      st.player = new YT.Player(mount, {
+        videoId: box.getAttribute('data-yt'), host: 'https://www.youtube-nocookie.com',
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
+        events: {
+          onReady: function (e) {
+            var p = e.target, d = p.getDuration() || 0;
+            st.start = d > 60 ? Math.floor(d * (0.3 + Math.random() * 0.4)) : Math.max(0, Math.floor(d / 3));
+            st.len = Math.min(18, Math.max(8, d - st.start - 2));
+            st.ready = true;
+            p.mute(); p.seekTo(st.start, true);
+            if (slide.classList.contains('is-active')) p.playVideo(); else p.pauseVideo();
+            clearInterval(st.timer);
+            st.timer = setInterval(function () { try { if (p.getCurrentTime() >= st.start + st.len) p.seekTo(st.start, true); } catch (err) {} }, 500);
+          },
+          onStateChange: function (e) { if (e.data === 1) box.classList.add('is-playing'); }
+        }
+      });
+      var f = box.querySelector('iframe'); if (f) { f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true'); f.title = 'Video preview'; }
+    });
+  }
+
   /* ---------- Hero carousel ---------- */
   function heroCarousel(hero) {
     var slidesBox = hero.querySelector('#su-slides');
@@ -105,6 +157,7 @@
         el.classList.toggle('is-active', on);
         el.setAttribute('aria-hidden', on ? 'false' : 'true');
         el.querySelectorAll('a').forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
+        heroVideo(el, on);
       });
       d.forEach(function (el, i) {
         el.classList.remove('is-active');
@@ -149,6 +202,8 @@
         slidesBox.innerHTML = posts.map(function (p, i) {
           var cat = (p.categories && p.categories[0]) || 'News';
           var photo = p.assetUrl ? '<img class="su-slide-img" src="' + p.assetUrl + '?format=2500w" alt=""' + (i ? ' loading="lazy"' : '') + '>' : '';
+          var yt = postVideo(p);
+          if (yt) photo += '<div class="su-slide-yt" data-yt="' + yt + '" aria-hidden="true"></div>';
           return '<article class="su-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + n + '">' + photo +
             '<div class="su-slide-inner su-wrap"><div class="su-slide-copy">' +
             '<p class="su-slide-meta"><span class="su-tag">' + esc(cat) + '</span><time>' + fmtDate(p) + '</time></p>' +
@@ -325,6 +380,8 @@
             if(!recap)return;
             if(!recap.parentElement.classList.contains('su-hero-actions')){var actions=document.createElement('div');actions.className='su-hero-actions';recap.before(actions);actions.appendChild(recap);}
             recap.classList.remove('su-btn-solid');recap.classList.add('su-btn-line');
+            var yt=slide.querySelector('.su-slide-yt');
+            if(yt&&!slide.querySelector('.su-hero-watch')){var wv=document.createElement('a');wv.className='su-btn su-btn-solid su-hero-watch';wv.href='https://www.youtube.com/watch?v='+yt.getAttribute('data-yt');wv.textContent='Watch the Video';wv.target='_blank';wv.rel='noopener';if(slide.getAttribute('aria-hidden')==='true')wv.tabIndex=-1;recap.after(wv);}
             var dt=slugDate(recap.getAttribute('href')),match;
             Object.keys(archive.schedules).some(function(y){match=archive.schedules[y].matches.find(function(m){return m.date===dt;});return !!match;});
             if(!match)return;
