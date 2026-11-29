@@ -82,12 +82,14 @@
   }
 
   /* ---------- Hero video previews ----------
-     A post whose body holds a YouTube video plays a muted ~18s clip from a random point
+     A post tagged "Video" whose body holds a YouTube video plays a muted ~18s clip from a random point
      in the middle of the video behind its hero slide. The featured image shows until it plays. */
   var HERO_VIDEOS = { '/news/2026-spindles-recap': 'fYVEUpYHzfE' };
   function postVideo(p) {
     var path = (p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '');
     if (HERO_VIDEOS[path]) return HERO_VIDEOS[path];
+    var tags = (p.tags || []).map(function (t) { return String(t).toLowerCase(); });
+    if (tags.indexOf('video') < 0) return '';
     var m = String(p.body || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
     return m ? m[1] : '';
   }
