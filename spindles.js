@@ -82,8 +82,8 @@
   }
 
   /* ---------- Hero video previews ----------
-     A post tagged "Video" whose body holds a YouTube video plays a muted ~18s clip from a random point
-     in the middle of the video behind its hero slide. The featured image shows until it plays. */
+     A post tagged "Video" whose body holds a YouTube video plays a muted clip from a random point in the
+     middle of the video behind its hero slide; it rewinds to that point while the slide is hidden. The featured image shows until it plays. */
   var HERO_VIDEOS = { '/news/2026-spindles-recap': 'fYVEUpYHzfE' };
   function postVideo(p) {
     var path = (p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '');
@@ -110,8 +110,8 @@
     var save = navigator.connection && navigator.connection.saveData;
     if (reduce || save) return;
     var st = box._su || (box._su = {});
-    if (!on) { if (st.player && st.player.pauseVideo) try { st.player.pauseVideo(); } catch (e) {} return; }
-    if (st.player) { if (st.ready) try { st.player.seekTo(st.start, true); st.player.playVideo(); } catch (e) {} return; }
+    if (!on) { if (st.ready) try { st.player.pauseVideo(); setTimeout(function () { try { st.player.seekTo(st.start, true); st.player.pauseVideo(); } catch (e) {} }, 1000); } catch (e) {} return; }
+    if (st.player) { if (st.ready) try { st.player.playVideo(); } catch (e) {} return; }
     var mount = document.createElement('div'); box.appendChild(mount);
     loadYT().then(function (YT) {
       st.player = new YT.Player(mount, {
@@ -121,12 +121,9 @@
           onReady: function (e) {
             var p = e.target, d = p.getDuration() || 0;
             st.start = d > 60 ? Math.floor(d * (0.3 + Math.random() * 0.4)) : Math.max(0, Math.floor(d / 3));
-            st.len = Math.min(18, Math.max(8, d - st.start - 2));
             st.ready = true;
             p.mute(); p.seekTo(st.start, true);
             if (slide.classList.contains('is-active')) p.playVideo(); else p.pauseVideo();
-            clearInterval(st.timer);
-            st.timer = setInterval(function () { try { if (p.getCurrentTime() >= st.start + st.len) p.seekTo(st.start, true); } catch (err) {} }, 500);
           },
           onStateChange: function (e) { if (e.data === 1) box.classList.add('is-playing'); }
         }
