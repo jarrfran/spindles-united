@@ -61,3 +61,4 @@ html.su-hv2 .su-profile-hero{background:#111113!important;background-image:none!
 
 /* Sections that used to tuck under the old feathered header now start below the band */
 html.su-hv2 :is(.su-record-book-main,.su-contact-intro,.su-article-main){margin-top:0!important;padding-top:clamp(32px,4vw,48px)!important}
+html.su-hv2 .su-article-page .su-club-heading h1{font-size:clamp(36px,4vw,56px)!important;line-height:1.05!important}
