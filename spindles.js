@@ -127,11 +127,14 @@
             st.ready = true;
             p.mute();
             if (!len) { st.start = d > 60 ? Math.floor(d * (0.3 + Math.random() * 0.4)) : Math.max(0, Math.floor(d / 3)); p.seekTo(st.start, true); }
-            if (slide.classList.contains('is-active')) p.playVideo(); else p.pauseVideo();
+            if (!slide.classList.contains('is-active')) p.pauseVideo();
           },
           onStateChange: function (e) {
             clearTimeout(st.show);
-            if (e.data === 1) st.show = setTimeout(function () { st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 2100);
+            if (e.data === 1) {
+              var from = e.target.getCurrentTime();
+              (function wait() { st.show = setTimeout(function () { var t = 0; try { t = e.target.getCurrentTime(); } catch (err) {} if (t - from < 1.6) return wait(); st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 250); })();
+            }
             else if (e.data !== 3) box.classList.remove('is-playing');
           },
           onError: function () { slide.classList.add('su-yt-fallback'); }
