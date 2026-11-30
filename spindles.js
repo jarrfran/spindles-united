@@ -18,6 +18,20 @@
     if(un)on=false;
     var hv=false;try{var hq=location.search.match(/[?&]header=(new|old)/);if(hq)sessionStorage.setItem('su-header',hq[1]);hv=sessionStorage.getItem('su-header')==='new';}catch(e){hv=/[?&]header=new/.test(location.search);}
     if(hv&&!document.getElementById('su-hv2-style')){var hl=document.createElement('link');hl.rel='stylesheet';hl.id='su-hv2-style';hl.href=BASE+'header-v2.css?v='+V;document.head.appendChild(hl);document.documentElement.classList.add('su-hv2');}
+    if(hv&&!window.__suHv3){window.__suHv3=1;(function(){var root=document.documentElement,raf=0,ro=window.ResizeObserver?new ResizeObserver(function(){sched();}):null,watched=null;
+      function first(w){var c=w&&w.firstElementChild;while(c&&(/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName)||c.offsetHeight===0))c=c.nextElementSibling;return c;}
+      function run(){raf=0;var h=document.querySelector('.su-club-hero');var m=h&&h.nextElementSibling;
+        document.querySelectorAll('.su-hv3-lift').forEach(function(e){e.classList.remove('su-hv3-lift');});
+        if(!m){root.classList.remove('su-hv3-ov');root.style.removeProperty('--hv3-ov');return;}
+        var w=m.matches('.su-club-wrap')?m:(m.querySelector(':scope>.su-club-wrap')||m);var f=first(w);
+        if(!f){return;}var top=f.getBoundingClientRect().top,rowH=0,row=[];
+        for(var c=f;c;c=c.nextElementSibling){var r=c.getBoundingClientRect();if(Math.abs(r.top-top)>4)break;if(c.offsetHeight){rowH=Math.max(rowH,r.height);row.push(c);}}
+        if(rowH>0&&rowH<=280){row.forEach(function(e){e.classList.add('su-hv3-lift');});root.classList.add('su-hv3-ov');root.style.setProperty('--hv3-ov',Math.round(rowH/2)+'px');}
+        else{root.classList.remove('su-hv3-ov');root.style.removeProperty('--hv3-ov');}
+        if(ro&&watched!==f){if(watched)ro.unobserve(watched);ro.observe(f);watched=f;}}
+      function sched(){if(!raf)raf=requestAnimationFrame(run);}
+      new MutationObserver(sched).observe(document.documentElement,{childList:true,subtree:true});
+      window.addEventListener('resize',sched);sched();})();}
     if(!on||document.getElementById('su-glass-style'))return;
     document.documentElement.classList.add('su-glass');
     var l=document.createElement('link');l.rel='stylesheet';l.id='su-glass-style';l.href=BASE+'glass.css?v='+V;document.head.appendChild(l);

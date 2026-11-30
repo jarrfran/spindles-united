@@ -1,64 +1,102 @@
-/* Header v2: proposal (preview with ?header=new, back with ?header=old)
-   Idea: a matchday programme cover. A solid graphite band that ends on a crisp edge,
-   the page title set large on the left, the photograph framed on the right like a print,
-   nothing feathered into the page. Colour comes only from the photo; red stays the one accent.
-   Follows unslop (quiet chrome, one moment, no washes) and Apple principles (clear hierarchy,
-   size-specific tracking, restraint). */
+/* Header v3: proposal (preview with ?header=new, back with ?header=old)
+   Idea: the club's red as a deliberate field, not a glow. A deep-to-brand red band,
+   a large photograph cut in on a hard diagonal that runs to the edge of the screen,
+   one thin bright slash along the cut, and the band ends on a crisp line.
+   The first block on the page (stat strip, filters, tabs, steps) sits halfway over that line,
+   so the page reads as one piece. spindles.js measures that block and sets --hv3-ov to half its height.
+   References: MLS club sites (club colour band + overlapping match/stat module),
+   Premier League club pages (full-bleed player photography, filter bars pinned to the header edge),
+   Arsenal / Man City (crisp edges, one accent, no feathering). */
 
-html.su-hv2{--hv2-w:min(var(--su-content,1240px),calc(100% - 2 * var(--su-gutter,24px)));--hv2-gap:clamp(32px,4vw,64px)}
+html.su-hv2{
+  --hv3-red:linear-gradient(118deg,#3d070d 0%,#6e0d16 34%,#a3141f 68%,#d21f2b 100%);
+  --hv3-pad:clamp(56px,6vw,88px);
+  --hv3-photo:58%;
+  --hv3-cut:14%;
+}
 
 /* Band */
 html.su-hv2 .su-club-hero{
-  background:#111113!important;background-image:none!important;
-  padding:clamp(48px,6vw,88px) 0!important;min-height:0;
-  display:flex;align-items:center;
-  border-bottom:1px solid rgba(237,237,237,.06);
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#6e0d16!important;background-image:var(--hv3-red)!important;
+  padding:var(--hv3-pad) 0 calc(var(--hv3-pad) + var(--hv3-ov,0px))!important;
+  min-height:0;display:flex;align-items:center;color:#fff;
 }
-html.su-hv2 .su-club-hero:before,html.su-hv2 .su-club-hero:after{display:none!important}
-html.su-hv2 .su-club-hero:has(.su-club-hero-photo){min-height:clamp(420px,38vw,560px)}
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo){min-height:calc(clamp(400px,36vw,540px) + var(--hv3-ov,0px))}
+/* old overlays off */
+html.su-hv2 .su-club-hero:before{display:none!important}
+/* thin bright slash along the photo's cut edge */
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo):after{
+  content:""!important;display:block!important;position:absolute;z-index:0;top:0;bottom:0;height:auto!important;
+  right:0;left:auto;width:var(--hv3-photo);background:#d21f2b!important;background-image:none!important;
+  clip-path:polygon(calc(var(--hv3-cut) - 10px) 0,calc(var(--hv3-cut) - 4px) 0,4px 100%,-2px 100%);
+  -webkit-clip-path:polygon(calc(var(--hv3-cut) - 10px) 0,calc(var(--hv3-cut) - 4px) 0,4px 100%,-2px 100%);
+  transform:translateX(-14px);opacity:1;
+}
+html.su-hv2 .su-club-hero:not(:has(.su-club-hero-photo)):after{display:none!important}
 
-/* Photo, framed like a print in the right half of the content width */
+/* Photo: right side, full band height, edge to edge, hard diagonal cut */
 html.su-hv2 .su-club-hero-photo{
-  position:absolute!important;z-index:0!important;
-  top:clamp(32px,4vw,56px)!important;bottom:clamp(32px,4vw,56px)!important;height:auto!important;
-  left:auto!important;right:calc((100% - var(--hv2-w)) / 2)!important;
-  width:calc(var(--hv2-w) * .46)!important;
-  object-fit:cover;opacity:1!important;
+  position:absolute!important;z-index:-1!important;
+  inset:0 0 0 auto!important;width:var(--hv3-photo)!important;height:100%!important;
+  object-fit:cover;object-position:50% 30%;opacity:1!important;
   -webkit-mask-image:none!important;mask-image:none!important;
-  border-radius:16px;box-shadow:0 24px 48px -24px rgba(0,0,0,.6);
+  clip-path:polygon(var(--hv3-cut) 0,100% 0,100% 100%,0 100%);
+  -webkit-clip-path:polygon(var(--hv3-cut) 0,100% 0,100% 100%,0 100%);
+  border-radius:0;box-shadow:none;filter:saturate(1.05) contrast(1.04);
 }
 
 /* Text column */
 html.su-hv2 .su-club-heading{position:relative;z-index:1;width:100%}
 html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading{flex-direction:column!important;align-items:flex-start!important;justify-content:center;gap:28px}
-html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:calc(var(--hv2-w) * .54 - var(--hv2-gap))}
-html.su-hv2 .su-club-heading h1{font-size:clamp(44px,5.4vw,80px)!important;line-height:1.02!important;letter-spacing:-.025em!important;color:#f4f4f5}
-html.su-hv2 .su-club-heading h1+p,html.su-hv2 .su-club-heading p:not(.su-club-eyebrow){color:#a1a1a6!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.55!important;margin-top:16px!important;max-width:44ch}
-html.su-hv2 .su-club-hero .su-club-eyebrow{color:#ededed!important;opacity:.7;margin-bottom:16px!important}
-html.su-hv2 .su-season-picker{color:#85858b}
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:min(560px,calc((100% - var(--hv3-photo)) * 1.15))}
+html.su-hv2 .su-club-heading h1{font-size:clamp(46px,5.6vw,84px)!important;line-height:1!important;letter-spacing:-.025em!important;color:#fff!important}
+html.su-hv2 .su-club-heading h1+p,html.su-hv2 .su-club-heading p:not(.su-club-eyebrow){color:rgba(255,255,255,.82)!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.55!important;margin-top:16px!important;max-width:42ch}
+html.su-hv2 .su-club-hero .su-club-eyebrow{color:#fff!important;opacity:.78;margin-bottom:16px!important}
 
-/* Content below no longer tucks under the header */
-html.su-hv2 .su-club-main{margin-top:0!important;padding-top:clamp(32px,4vw,48px)!important;background:#fff!important}
-html.su-hv2 .su-club-season-facts{margin-top:0}
+/* Buttons on red: white primary, outline secondary */
+html.su-hv2 .su-club-hero .su-club-btn{background:#fff!important;background-image:none!important;color:#1a0306!important;border:1px solid #fff!important;box-shadow:none!important}
+html.su-hv2 .su-club-hero .su-club-btn:hover{background:#f1e9ea!important}
+html.su-hv2 .su-club-hero .su-club-btn+.su-club-btn,html.su-hv2 .su-club-hero .su-recap-btn{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.5)!important}
+html.su-hv2 .su-club-hero .su-club-btn+.su-club-btn:hover,html.su-hv2 .su-club-hero .su-recap-btn:hover{background:rgba(255,255,255,.12)!important}
 
-/* Without a photo: a shorter band, title runs wide */
+/* Season picker on red */
+html.su-hv2 .su-season-picker{color:rgba(255,255,255,.8)}
+html.su-hv2 .su-season-picker select{background-color:rgba(20,2,5,.35)!important;border-color:rgba(255,255,255,.4)!important;color:#fff!important}
+
+/* The first block overlaps the band's edge by half its height */
+html.su-hv2 .su-club-hero+*{position:relative;z-index:2;margin-top:calc(-1 * var(--hv3-ov,0px))!important;padding-top:0!important;background:transparent!important}
+html.su-hv2:not(.su-hv3-ov) .su-club-hero+*{padding-top:clamp(40px,4vw,56px)!important}
+html.su-hv2 .su-club-season-facts{margin-top:0!important}
+/* overlapping blocks read as raised cards */
+html.su-hv2 .su-hv3-lift{box-shadow:0 1px 2px rgba(17,17,19,.06),0 12px 32px -12px rgba(17,17,19,.22)}
+html.su-hv2 .su-record-tabs.su-hv3-lift,html.su-hv2 .su-roster-toolbar.su-hv3-lift{background:#fff;border:1px solid rgba(17,17,19,.08);border-radius:16px;padding:12px}
+html.su-hv2 .su-roster-toolbar.su-hv3-lift{padding:16px 20px}
+html.su-hv2 .su-season-jumps.su-hv3-lift{box-shadow:none;padding:0;margin-bottom:38px}
+html.su-hv2 .su-season-jumps.su-hv3-lift a{box-shadow:0 8px 24px -10px rgba(17,17,19,.3)}
+html.su-hv2 .su-contact-reason{box-shadow:0 1px 2px rgba(17,17,19,.06),0 12px 32px -12px rgba(17,17,19,.22)}
+
+/* Without a photo: shorter band, title runs wide */
 html.su-hv2 .su-club-hero:not(:has(.su-club-hero-photo)) .su-club-heading>div{max-width:900px}
 
-/* Player profile and article headers share the same band */
-html.su-hv2 .su-profile-hero{background:#111113!important;background-image:none!important;border-bottom:1px solid rgba(237,237,237,.06)}
+/* Player profile header shares the field */
+html.su-hv2 .su-profile-hero{background:#6e0d16!important;background-image:var(--hv3-red)!important}
 
-/* Phones: text first, then the photo as a print below it */
+/* Articles: calmer title */
+html.su-hv2 .su-article-page .su-club-heading h1{font-size:clamp(36px,4vw,58px)!important;line-height:1.05!important}
+
+/* Phones: photo on top with the cut along its bottom, red field with the text below */
 @media (max-width:800px){
-  html.su-hv2 .su-club-hero{flex-direction:column;align-items:stretch;padding:40px 0 32px!important;min-height:0!important}
+  html.su-hv2{--hv3-pad:36px}
+  html.su-hv2 .su-club-hero{flex-direction:column;align-items:stretch;min-height:0!important;padding-top:0!important}
   html.su-hv2 .su-club-hero:has(.su-club-hero-photo){min-height:0!important}
+  html.su-hv2 .su-club-hero:not(:has(.su-club-hero-photo)){padding-top:var(--hv3-pad)!important}
   html.su-hv2 .su-club-hero-photo{
-    position:relative!important;order:2;top:auto!important;bottom:auto!important;right:auto!important;
-    width:var(--hv2-w)!important;margin:28px auto 0;aspect-ratio:16/10;height:auto!important;border-radius:14px
+    position:relative!important;inset:auto!important;order:-1;width:100%!important;height:auto!important;aspect-ratio:16/10;
+    clip-path:polygon(0 0,100% 0,100% 86%,0 100%);-webkit-clip-path:polygon(0 0,100% 0,100% 86%,0 100%);margin-bottom:28px;
   }
+  html.su-hv2 .su-club-hero:has(.su-club-hero-photo):after{display:none!important}
   html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:none}
-  html.su-hv2 .su-club-heading h1{font-size:clamp(38px,10vw,48px)!important}
+  html.su-hv2 .su-club-heading h1{font-size:clamp(38px,10vw,50px)!important}
 }
-
-/* Sections that used to tuck under the old feathered header now start below the band */
-html.su-hv2 :is(.su-record-book-main,.su-contact-intro,.su-article-main){margin-top:0!important;padding-top:clamp(32px,4vw,48px)!important}
-html.su-hv2 .su-article-page .su-club-heading h1{font-size:clamp(36px,4vw,56px)!important;line-height:1.05!important}
+@media (prefers-contrast:more){html.su-hv2 .su-club-hero{background-image:none!important;background:#7a0e18!important}}
