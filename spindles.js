@@ -11,9 +11,9 @@
   var navStyle=document.createElement('link');navStyle.rel='stylesheet';navStyle.id='su-navigation-style';navStyle.href=BASE+'header-menu.css?v='+V;if(!document.getElementById(navStyle.id))document.head.appendChild(navStyle);
   var mentionsScript=document.createElement('script');mentionsScript.src=BASE+'player-mentions.js?v='+V;var mentionsReady=new Promise(function(resolve,reject){mentionsScript.onload=function(){resolve(window.SUPlayerMentions);};mentionsScript.onerror=reject;});window.SUGetPlayerMentions=function(){return mentionsReady;};document.head.appendChild(mentionsScript);
   var blogScript=document.createElement('script');blogScript.src=BASE+'blog.js?v='+V;document.head.appendChild(blogScript);
-  // Glass layer (World Cup Widgets look). On for everyone; ?glass=0 turns it off for that tab, ?glass=1 back on.
+  // Look: the unslop layer (quiet chrome, one red) is the default. ?unslop=0 brings back the older glass look for that tab.
   (function(){try{var q=location.search.match(/[?&]glass=(0|1)/);if(q)sessionStorage.setItem('su-glass',q[1]);var on=sessionStorage.getItem('su-glass')!=='0';}catch(e){var on=!/[?&]glass=0/.test(location.search);}
-    var un=false;try{var uq=location.search.match(/[?&]unslop=(0|1)/);if(uq)sessionStorage.setItem('su-unslop',uq[1]);un=sessionStorage.getItem('su-unslop')==='1';}catch(e){un=/[?&]unslop=1/.test(location.search);}
+    var un=false;try{var uq=location.search.match(/[?&]unslop=(0|1)/);if(uq)sessionStorage.setItem('su-unslop',uq[1]);un=sessionStorage.getItem('su-unslop')!=='0';}catch(e){un=!/[?&]unslop=0/.test(location.search);}
     if(un&&!document.getElementById('su-unslop-style')){var ul=document.createElement('link');ul.rel='stylesheet';ul.id='su-unslop-style';ul.href=BASE+'unslop.css?v='+V;document.head.appendChild(ul);document.documentElement.classList.add('su-unslop');}
     if(un)on=false;
     if(!on||document.getElementById('su-glass-style'))return;

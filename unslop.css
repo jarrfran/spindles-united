@@ -97,3 +97,19 @@ body:has(.su-home) .sqs-button-element--primary,body:has(.su-home) .newsletter-f
 .su-site :is(.su-ncard-img img,.su-xcard img,.su-promo img,.su-player img,.su-match-gallery img){transition:transform .4s var(--u-ease)!important}
 .su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player):hover img{transform:scale(1.02)!important}
 .su-tk-dot{box-shadow:none!important}
+
+/* ---------- Dark sections and page headers: no red glows ----------
+   The richness comes from the photograph; the chrome around it is graphite.
+   Headers with a photo: photo on the right, neutral dark fade from the left, white fade at the foot.
+   Headers without a photo: one quiet graphite tone shift. */
+.su-club-hero{background:#111113!important;background-image:linear-gradient(180deg,#19191b 0%,#111113 70%)!important}
+.su-club-hero-photo{opacity:.8!important}
+.su-profile-hero{background:linear-gradient(180deg,#19191b,#111113)!important}
+.su-profile-number{background:var(--u-red)!important;background-image:none!important}
+.su-roster-photo{background:#232325!important}
+.su-home .su-middle-explore,.su-home .su-players{background:linear-gradient(180deg,#141415 0%,#0f0f10 100%)!important}
+.su-home .su-middle-promos{background:var(--su-bone)!important}
+.su-stat-champ{background:#141415!important}
+.su-stat-champ::after{background:linear-gradient(180deg,rgba(15,15,16,.25),rgba(15,15,16,.85))!important}
+.su-stat-champ .su-stat-v{color:#fff}
+.su-stat-champ::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--u-red);z-index:2}
