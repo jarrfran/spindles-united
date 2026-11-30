@@ -84,10 +84,11 @@
   /* ---------- Hero video previews ----------
      A post tagged "Video" whose body holds a YouTube video plays a muted clip from a random point in the
      middle of the video behind its hero slide; it rewinds to that point while the slide is hidden. The featured image shows until it plays. */
-  var HERO_VIDEOS = { '/news/2026-spindles-recap': 'fYVEUpYHzfE' };
+  // len = video length in seconds, so the clip can start straight at its random point (no seek, one buffer)
+  var HERO_VIDEOS = { '/news/2026-spindles-recap': { id: 'fYVEUpYHzfE', len: 389 } };
   function postVideo(p) {
     var path = (p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '');
-    if (HERO_VIDEOS[path]) return HERO_VIDEOS[path];
+    if (HERO_VIDEOS[path]) return HERO_VIDEOS[path].id;
     var tags = (p.tags || []).map(function (t) { return String(t).toLowerCase(); });
     if (tags.indexOf('video') < 0) return '';
     var m = String(p.body || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
@@ -113,22 +114,24 @@
     if (!on) { if (st.ready) try { st.player.pauseVideo(); setTimeout(function () { try { st.player.seekTo(st.start, true); st.player.pauseVideo(); } catch (e) {} }, 1000); } catch (e) {} return; }
     if (st.player) { if (st.ready) try { st.player.playVideo(); } catch (e) {} return; }
     var mount = document.createElement('div'); box.appendChild(mount);
+    var len = +box.getAttribute('data-len') || 0;
+    if (len) st.start = Math.floor(len * (0.3 + Math.random() * 0.4));
     setTimeout(function () { if (!box.classList.contains('is-playing') && !st.played) slide.classList.add('su-yt-fallback'); }, 8000);
     loadYT().then(function (YT) {
       st.player = new YT.Player(mount, {
         videoId: box.getAttribute('data-yt'), host: 'https://www.youtube-nocookie.com',
-        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0 },
+        playerVars: { autoplay: 1, mute: 1, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, cc_load_policy: 0, start: st.start || 0 },
         events: {
           onReady: function (e) {
             var p = e.target, d = p.getDuration() || 0;
-            st.start = d > 60 ? Math.floor(d * (0.3 + Math.random() * 0.4)) : Math.max(0, Math.floor(d / 3));
             st.ready = true;
-            p.mute(); p.seekTo(st.start, true);
+            p.mute();
+            if (!len) { st.start = d > 60 ? Math.floor(d * (0.3 + Math.random() * 0.4)) : Math.max(0, Math.floor(d / 3)); p.seekTo(st.start, true); }
             if (slide.classList.contains('is-active')) p.playVideo(); else p.pauseVideo();
           },
           onStateChange: function (e) {
             clearTimeout(st.show);
-            if (e.data === 1) st.show = setTimeout(function () { st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 1200);
+            if (e.data === 1) st.show = setTimeout(function () { st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 600);
             else if (e.data !== 3) box.classList.remove('is-playing');
           },
           onError: function () { slide.classList.add('su-yt-fallback'); }
@@ -136,6 +139,15 @@
       });
       var f = box.querySelector('iframe'); if (f) { f.setAttribute('tabindex', '-1'); f.setAttribute('aria-hidden', 'true'); f.title = 'Video preview'; }
     });
+  }
+
+  function videoLen(p) { var v = HERO_VIDEOS[(p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '')]; return v && v.len || ''; }
+  // Home page: warm up YouTube while the news feed loads, so the hero clip starts sooner
+  if (location.pathname === '/' || document.querySelector('[data-su="home"]')) {
+    ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://i.ytimg.com'].forEach(function (h) {
+      var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l);
+    });
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) loadYT();
   }
 
   /* ---------- Hero carousel ---------- */
@@ -208,7 +220,7 @@
           var cat = (p.categories && p.categories[0]) || 'News';
           var photo = p.assetUrl ? '<img class="su-slide-img" src="' + p.assetUrl + '?format=2500w" alt=""' + (i ? ' loading="lazy"' : '') + '>' : '';
           var yt = postVideo(p);
-          if (yt) photo = '<img class="su-slide-img su-slide-fallback" src="' + IMG + 'e4f24197-c744-4342-b3db-ba27f1fc9449/8-9-2026-match-185.jpg?format=2500w" alt="" loading="lazy"><div class="su-slide-yt" data-yt="' + yt + '" aria-hidden="true"></div>';
+          if (yt) photo = '<img class="su-slide-img su-slide-fallback" src="' + IMG + 'e4f24197-c744-4342-b3db-ba27f1fc9449/8-9-2026-match-185.jpg?format=2500w" alt="" loading="lazy"><div class="su-slide-yt" data-yt="' + yt + '" data-len="' + videoLen(p) + '" aria-hidden="true"></div>';
           return '<article class="su-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + n + '">' + photo +
             '<div class="su-slide-inner su-wrap"><div class="su-slide-copy">' +
             '<p class="su-slide-meta"><span class="su-tag">' + esc(cat) + '</span><time>' + fmtDate(p) + '</time></p>' +
