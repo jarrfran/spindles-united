@@ -1,0 +1,63 @@
+/* Header v2: proposal (preview with ?header=new, back with ?header=old)
+   Idea: a matchday programme cover. A solid graphite band that ends on a crisp edge,
+   the page title set large on the left, the photograph framed on the right like a print,
+   nothing feathered into the page. Colour comes only from the photo; red stays the one accent.
+   Follows unslop (quiet chrome, one moment, no washes) and Apple principles (clear hierarchy,
+   size-specific tracking, restraint). */
+
+html.su-hv2{--hv2-w:min(var(--su-content,1240px),calc(100% - 2 * var(--su-gutter,24px)));--hv2-gap:clamp(32px,4vw,64px)}
+
+/* Band */
+html.su-hv2 .su-club-hero{
+  background:#111113!important;background-image:none!important;
+  padding:clamp(48px,6vw,88px) 0!important;min-height:0;
+  display:flex;align-items:center;
+  border-bottom:1px solid rgba(237,237,237,.06);
+}
+html.su-hv2 .su-club-hero:before,html.su-hv2 .su-club-hero:after{display:none!important}
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo){min-height:clamp(420px,38vw,560px)}
+
+/* Photo, framed like a print in the right half of the content width */
+html.su-hv2 .su-club-hero-photo{
+  position:absolute!important;z-index:0!important;
+  top:clamp(32px,4vw,56px)!important;bottom:clamp(32px,4vw,56px)!important;height:auto!important;
+  left:auto!important;right:calc((100% - var(--hv2-w)) / 2)!important;
+  width:calc(var(--hv2-w) * .46)!important;
+  object-fit:cover;opacity:1!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+  border-radius:16px;box-shadow:0 24px 48px -24px rgba(0,0,0,.6);
+}
+
+/* Text column */
+html.su-hv2 .su-club-heading{position:relative;z-index:1;width:100%}
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading{flex-direction:column!important;align-items:flex-start!important;justify-content:center;gap:28px}
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:calc(var(--hv2-w) * .54 - var(--hv2-gap))}
+html.su-hv2 .su-club-heading h1{font-size:clamp(44px,5.4vw,80px)!important;line-height:1.02!important;letter-spacing:-.025em!important;color:#f4f4f5}
+html.su-hv2 .su-club-heading h1+p,html.su-hv2 .su-club-heading p:not(.su-club-eyebrow){color:#a1a1a6!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.55!important;margin-top:16px!important;max-width:44ch}
+html.su-hv2 .su-club-hero .su-club-eyebrow{color:#ededed!important;opacity:.7;margin-bottom:16px!important}
+html.su-hv2 .su-season-picker{color:#85858b}
+
+/* Content below no longer tucks under the header */
+html.su-hv2 .su-club-main{margin-top:0!important;padding-top:clamp(32px,4vw,48px)!important;background:#fff!important}
+html.su-hv2 .su-club-season-facts{margin-top:0}
+
+/* Without a photo: a shorter band, title runs wide */
+html.su-hv2 .su-club-hero:not(:has(.su-club-hero-photo)) .su-club-heading>div{max-width:900px}
+
+/* Player profile and article headers share the same band */
+html.su-hv2 .su-profile-hero{background:#111113!important;background-image:none!important;border-bottom:1px solid rgba(237,237,237,.06)}
+
+/* Phones: text first, then the photo as a print below it */
+@media (max-width:800px){
+  html.su-hv2 .su-club-hero{flex-direction:column;align-items:stretch;padding:40px 0 32px!important;min-height:0!important}
+  html.su-hv2 .su-club-hero:has(.su-club-hero-photo){min-height:0!important}
+  html.su-hv2 .su-club-hero-photo{
+    position:relative!important;order:2;top:auto!important;bottom:auto!important;right:auto!important;
+    width:var(--hv2-w)!important;margin:28px auto 0;aspect-ratio:16/10;height:auto!important;border-radius:14px
+  }
+  html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:none}
+  html.su-hv2 .su-club-heading h1{font-size:clamp(38px,10vw,48px)!important}
+}
+
+/* Sections that used to tuck under the old feathered header now start below the band */
+html.su-hv2 :is(.su-record-book-main,.su-contact-intro,.su-article-main){margin-top:0!important;padding-top:clamp(32px,4vw,48px)!important}

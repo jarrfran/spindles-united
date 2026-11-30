@@ -16,6 +16,8 @@
     var un=false;try{var uq=location.search.match(/[?&]unslop=(0|1)/);if(uq)sessionStorage.setItem('su-unslop',uq[1]);un=sessionStorage.getItem('su-unslop')!=='0';}catch(e){un=!/[?&]unslop=0/.test(location.search);}
     if(un&&!document.getElementById('su-unslop-style')){var ul=document.createElement('link');ul.rel='stylesheet';ul.id='su-unslop-style';ul.href=BASE+'unslop.css?v='+V;document.head.appendChild(ul);document.documentElement.classList.add('su-unslop');}
     if(un)on=false;
+    var hv=false;try{var hq=location.search.match(/[?&]header=(new|old)/);if(hq)sessionStorage.setItem('su-header',hq[1]);hv=sessionStorage.getItem('su-header')==='new';}catch(e){hv=/[?&]header=new/.test(location.search);}
+    if(hv&&!document.getElementById('su-hv2-style')){var hl=document.createElement('link');hl.rel='stylesheet';hl.id='su-hv2-style';hl.href=BASE+'header-v2.css?v='+V;document.head.appendChild(hl);document.documentElement.classList.add('su-hv2');}
     if(!on||document.getElementById('su-glass-style'))return;
     document.documentElement.classList.add('su-glass');
     var l=document.createElement('link');l.rel='stylesheet';l.id='su-glass-style';l.href=BASE+'glass.css?v='+V;document.head.appendChild(l);
