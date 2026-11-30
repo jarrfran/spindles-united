@@ -49,7 +49,7 @@ html.su-hv2 .su-club-hero-photo{
 /* Text column */
 html.su-hv2 .su-club-heading{position:relative;z-index:1;width:100%}
 html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading{flex-direction:column!important;align-items:flex-start!important;justify-content:center;gap:28px}
-html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:min(560px,calc((100% - var(--hv3-photo)) * 1.15))}
+html.su-hv2 .su-club-hero:has(.su-club-hero-photo) .su-club-heading>*{max-width:min(600px,calc((100% - var(--hv3-photo)) * 1.15))}
 html.su-hv2 .su-club-heading h1{font-size:clamp(46px,5.6vw,84px)!important;line-height:1!important;letter-spacing:-.025em!important;color:#fff!important}
 html.su-hv2 .su-club-heading h1+p,html.su-hv2 .su-club-heading p:not(.su-club-eyebrow){color:rgba(255,255,255,.82)!important;font-size:clamp(17px,1.4vw,19px)!important;line-height:1.55!important;margin-top:16px!important;max-width:42ch}
 html.su-hv2 .su-club-hero .su-club-eyebrow{color:#fff!important;opacity:.78;margin-bottom:16px!important}
@@ -72,6 +72,7 @@ html.su-hv2 .su-club-season-facts{margin-top:0!important}
 html.su-hv2 .su-hv3-lift{box-shadow:0 1px 2px rgba(17,17,19,.06),0 12px 32px -12px rgba(17,17,19,.22)}
 html.su-hv2 .su-record-tabs.su-hv3-lift,html.su-hv2 .su-roster-toolbar.su-hv3-lift{background:#fff;border:1px solid rgba(17,17,19,.08);border-radius:16px;padding:12px}
 html.su-hv2 .su-roster-toolbar.su-hv3-lift{padding:16px 20px}
+html.su-hv2 .su-record-tabs.su-hv3-lift{mask-image:none!important;-webkit-mask-image:none!important;padding:10px!important;margin-bottom:32px}
 html.su-hv2 .su-season-jumps.su-hv3-lift{box-shadow:none;padding:0;margin-bottom:38px}
 html.su-hv2 .su-season-jumps.su-hv3-lift a{box-shadow:0 8px 24px -10px rgba(17,17,19,.3)}
 html.su-hv2 .su-contact-reason{box-shadow:0 1px 2px rgba(17,17,19,.06),0 12px 32px -12px rgba(17,17,19,.22)}
@@ -82,6 +83,9 @@ html.su-hv2 .su-club-hero:not(:has(.su-club-hero-photo)) .su-club-heading>div{ma
 /* Player profile header shares the field */
 html.su-hv2 .su-profile-hero{background:#6e0d16!important;background-image:var(--hv3-red)!important}
 
+/* Articles: when the story opens with a video or match card, the meta sits on the red and the card crosses the edge */
+html.su-hv3-article .su-article-meta,html.su-hv3-article .su-article-meta *{color:rgba(255,255,255,.82)!important}
+html.su-hv3-article .su-article-video,html.su-hv3-article .su-article-sidebar>:first-child{box-shadow:0 1px 2px rgba(17,17,19,.08),0 16px 40px -16px rgba(17,17,19,.35)}
 /* Articles: calmer title */
 html.su-hv2 .su-article-page .su-club-heading h1{font-size:clamp(36px,4vw,58px)!important;line-height:1.05!important}
 
