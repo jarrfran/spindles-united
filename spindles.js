@@ -131,7 +131,7 @@
           },
           onStateChange: function (e) {
             clearTimeout(st.show);
-            if (e.data === 1) st.show = setTimeout(function () { st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 600);
+            if (e.data === 1) st.show = setTimeout(function () { st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 2100);
             else if (e.data !== 3) box.classList.remove('is-playing');
           },
           onError: function () { slide.classList.add('su-yt-fallback'); }
