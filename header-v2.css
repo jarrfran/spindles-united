@@ -9,7 +9,7 @@
    Arsenal / Man City (crisp edges, one accent, no feathering). */
 
 html.su-hv2{
-  --hv3-red:linear-gradient(118deg,#3d070d 0%,#6e0d16 34%,#a3141f 68%,#d21f2b 100%);
+  --hv3-red:linear-gradient(0deg,#d21f2b 0%,#a3141f 38%,#6e0d16 72%,#3d070d 100%);
   --hv3-pad:clamp(56px,6vw,88px);
   --hv3-photo:58%;
   --hv3-cut:14%;
@@ -25,13 +25,13 @@ html.su-hv2 .su-club-hero{
 html.su-hv2 .su-club-hero:has(.su-club-hero-photo){min-height:calc(clamp(400px,36vw,540px) + var(--hv3-ov,0px))}
 /* old overlays off */
 html.su-hv2 .su-club-hero:before{display:none!important}
-/* thin bright slash along the photo's cut edge */
+/* thin white line on the photo's cut edge */
 html.su-hv2 .su-club-hero:has(.su-club-hero-photo):after{
   content:""!important;display:block!important;position:absolute;z-index:0;top:0;bottom:0;height:auto!important;
-  right:0;left:auto;width:var(--hv3-photo);background:#d21f2b!important;background-image:none!important;
-  clip-path:polygon(calc(var(--hv3-cut) - 10px) 0,calc(var(--hv3-cut) - 4px) 0,4px 100%,-2px 100%);
-  -webkit-clip-path:polygon(calc(var(--hv3-cut) - 10px) 0,calc(var(--hv3-cut) - 4px) 0,4px 100%,-2px 100%);
-  transform:translateX(-14px);opacity:1;
+  right:0;left:auto;width:var(--hv3-photo);background:#fff!important;background-image:none!important;
+  clip-path:polygon(var(--hv3-cut) 0,calc(var(--hv3-cut) + 3px) 0,3px 100%,0 100%);
+  -webkit-clip-path:polygon(var(--hv3-cut) 0,calc(var(--hv3-cut) + 3px) 0,3px 100%,0 100%);
+  transform:none;opacity:1;
 }
 html.su-hv2 .su-club-hero:not(:has(.su-club-hero-photo)):after{display:none!important}
 
@@ -73,8 +73,6 @@ html.su-hv2 .su-hv3-lift{box-shadow:0 1px 2px rgba(17,17,19,.06),0 12px 32px -12
 html.su-hv2 .su-record-tabs.su-hv3-lift,html.su-hv2 .su-roster-toolbar.su-hv3-lift{background:#fff;border:1px solid rgba(17,17,19,.08);border-radius:16px;padding:12px}
 html.su-hv2 .su-roster-toolbar.su-hv3-lift{padding:16px 20px}
 html.su-hv2 .su-record-tabs.su-hv3-lift{mask-image:none!important;-webkit-mask-image:none!important;padding:10px!important;margin-bottom:32px}
-html.su-hv2 .su-season-jumps.su-hv3-lift{box-shadow:none;padding:0;margin-bottom:38px}
-html.su-hv2 .su-season-jumps.su-hv3-lift a{box-shadow:0 8px 24px -10px rgba(17,17,19,.3)}
 html.su-hv2 .su-contact-reason{box-shadow:0 1px 2px rgba(17,17,19,.06),0 12px 32px -12px rgba(17,17,19,.22)}
 
 /* Without a photo: shorter band, title runs wide */
