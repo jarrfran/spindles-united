@@ -1,0 +1,99 @@
+/* Unslop preview layer for Spindles United.
+   unslop by Damir Sokolovsky (@heydamir), CC BY 4.0 — method applied here; credit kept per licence.
+   Loaded instead of glass.css when ?unslop=1 is used (spindles.js). ?unslop=0 turns it off.
+
+   Direction
+   - Product: the official home of Spindles United, Cohoes' club in the Upstate Premier League:
+     fixtures, results, the squad, recruiting and club news for players and supporters.
+   - Character: proud, local, disciplined.
+   - World: floodlit grass pitches at dusk, red shirts, the matchday programme.
+   - Moments: matchday photography and the scoreline. That is where colour lives.
+   - Signature: the scoreline box, dark with tabular figures, used wherever a score appears.
+
+   Kept as brand: Alverata display headings, Arboria body, Spindles red, the crest.
+   Everything else in the chrome goes quiet: graphite neutrals, hairlines, one red accent. */
+
+:root{
+  --su-grad:linear-gradient(#d21f2b,#d21f2b);
+  --su-grad-hover:linear-gradient(#b91a25,#b91a25);
+  --su-loss:linear-gradient(#d21f2b,#d21f2b);
+  --u-red:#d21f2b;--u-red-hover:#b91a25;--u-red-ink:#b3141f;
+  --u-line:rgba(23,23,23,.08);--u-line-dark:rgba(237,237,237,.1);
+  --u-card:#fff;--u-raised:#f4f4f5;--u-page:#fafafa;
+  --u-ink:#171717;--u-ink-2:#525252;--u-ink-3:#737373;
+  --u-ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* ---------- Color: no washes, no coloured glows ---------- */
+.su-club-hero:before{background:linear-gradient(90deg,#0f0f10e6 0%,#0f0f1099 45%,#0f0f1000 88%)!important}
+.su-join-page .su-join-dark,.su-join-page .su-join-standard:before{background:#141415!important}
+.su-join-page .su-join-standard:before{background:linear-gradient(180deg,#141415eb,#141415c7 50%,#141415f2)!important}
+.su-join-page .su-join-close:before{background:linear-gradient(90deg,#0f0f10f2 30%,#0f0f10a6)!important}
+.su-site *,.su-site *::before,.su-site *::after{text-shadow:none!important}
+.su-slide-title{text-shadow:0 1px 12px rgba(0,0,0,.3)!important}
+
+/* ---------- Buttons: one solid red, quiet secondaries ---------- */
+.su-site .su-club-btn:not(.su-recap-btn),.su-footer .su-btn,.su-home .su-btn-solid,
+body:has(.su-home) .sqs-button-element--primary,body:has(.su-home) .newsletter-form-button,
+.su-contact-native :is(button[type="submit"],input[type="submit"],.form-submit-button),
+#header .header-actions-action--cta a,.header-menu-cta a{
+  background:var(--u-red)!important;background-image:none!important;border:1px solid transparent!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;color:#fff!important;
+  transition:background-color .15s var(--u-ease),transform .12s var(--u-ease)!important;
+}
+.su-site .su-club-btn:not(.su-recap-btn):hover,.su-footer .su-btn:hover,.su-home .su-btn-solid:hover,
+.su-contact-native :is(button[type="submit"],input[type="submit"]):hover,#header .header-actions-action--cta a:hover{
+  background:var(--u-red-hover)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important;transform:none
+}
+.su-site .su-recap-btn,.su-match-sections a,.su-home .su-result-go{
+  background:var(--u-card)!important;background-image:none!important;border:1px solid var(--u-line)!important;
+  box-shadow:0 1px 2px rgba(0,0,0,.05)!important;color:var(--u-ink)!important
+}
+.su-site .su-recap-btn:hover,.su-match-sections a:hover,.su-home .su-result-go:hover{background:var(--u-raised)!important}
+.su-club-hero .su-recap-btn,.su-home .su-hero .su-btn-line,.su-hero-btn,.su-join-page .su-club-hero .su-recap-btn{
+  background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.16)!important;color:#ededed!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+.su-club-hero .su-recap-btn:hover,.su-home .su-hero .su-btn-line:hover,.su-hero-btn:hover{background:rgba(255,255,255,.14)!important}
+.su-site :focus-visible{outline:2px solid var(--u-red)!important;outline-offset:3px!important;box-shadow:none!important}
+
+/* ---------- Surfaces: plain raised cards with hairlines ---------- */
+.su-home .su-card,.su-ncard,.su-roster-card,.su-sponsor-card,.su-contact-direct,.su-contact-reason,.su-record-section,
+.su-record-leader,.su-about-intro,.su-partner,.su-sponsor-intro,.su-season-jumps a,.su-timeline-card,.su-table-card{
+  background:var(--u-card)!important;border:1px solid var(--u-line)!important;box-shadow:0 1px 2px rgba(0,0,0,.04)!important
+}
+.su-club-season-facts>div,.su-record-metrics,.su-record-leaders,.su-record-callout,.su-about-upl,.su-sponsor-opportunity,
+.su-article-widget,.su-join-page .su-join-steps li,.su-join-page .su-join-faqs details,.su-join-rhythm span,.su-match-events:not(.su-timeline){
+  background:var(--u-raised)!important;border:1px solid var(--u-line)!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important
+}
+.su-club-season-facts>div{background:var(--u-card)!important;box-shadow:0 8px 24px rgba(0,0,0,.06)!important}
+.su-join-page .su-join-dark .su-join-values li{border-top:2px solid var(--u-red)!important;padding-top:20px}
+.su-home .su-tk-item,.su-home .su-mw{border:1px solid var(--u-line-dark)!important;box-shadow:none!important}
+.su-select-menu{border:1px solid var(--u-line)!important;box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+
+/* Photos: neutral soft shadow, no tinted halos */
+.su-xcard,.su-promo,.su-player,.su-video,.su-join-page .su-join-photo,.su-story-image,.su-season-image{box-shadow:0 8px 24px rgba(0,0,0,.08)!important}
+
+/* ---------- Type: sentence case labels, no italic, no shouting ---------- */
+.su-kicker,.su-tag,.su-tk-label,.su-tk-date,.su-mw-comp,.su-table th,.su-promo-kicker,.su-site .su-club-eyebrow,
+.su-contact-reason>span,.su-contact-film-copy>span,.su-timeline-teams,.su-contact-native .su-contact-confirmation .su-club-eyebrow{
+  text-transform:none!important;letter-spacing:0!important;font-weight:600!important
+}
+.su-kicker,.su-promo-kicker,.su-site .su-club-eyebrow{font-size:14px!important}
+.su-table th{font-size:12px!important;color:var(--u-ink-3)!important}
+.su-tag::before{display:none!important}
+.su-home .su-slide-sub,.su-home .su-subhead{font-style:normal!important;font-family:var(--su-body)!important;font-weight:500!important;letter-spacing:0!important}
+.su-home .su-slide-sub{color:rgba(237,237,237,.82)!important}
+.su-site small,.su-site .su-card-link{letter-spacing:0}
+
+/* Signature: the scoreline box, dark with tabular figures everywhere a score appears */
+.su-club-score,.su-home .su-result-score,.su-home .su-tk-score,.su-home .su-mw-score,.su-timeline-score{
+  font-variant-numeric:tabular-nums;
+}
+
+/* ---------- Motion: small, explanatory, one curve ---------- */
+.su-site :is(.su-ncard,.su-roster-card,.su-table-card,.su-contact-reason,.su-sponsor):hover{transform:translateY(-1px)!important}
+.su-site :is(.su-ncard-img img,.su-xcard img,.su-promo img,.su-player img,.su-match-gallery img){transition:transform .4s var(--u-ease)!important}
+.su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player):hover img{transform:scale(1.02)!important}
+.su-tk-dot{box-shadow:none!important}
