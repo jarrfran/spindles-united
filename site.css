@@ -1161,3 +1161,42 @@ body:has([data-su="stats"]) main [data-section-id="6a8d19ae65b29e0bb75cb3cd"]{di
 .su-article-video{aspect-ratio:auto!important;height:auto!important;background:#0d0d0e;border-radius:16px;overflow:hidden}
 .su-article-video .sqs-block,.su-article-video .sqs-block-video{margin:0!important;padding:0!important}
 .su-article-video iframe,.su-article-video .intrinsic,.su-article-video .sqs-video-wrapper{border-radius:inherit}
+
+/* ==========================================================================
+   Refinement layer (Apple design principles, adapted for Spindles)
+   - Response: every pressable thing reacts on press, not on release.
+   - Motion: one critically-damped curve for UI movement instead of linear/ease.
+   - Type: size-specific tracking, balanced headings, aligned numbers.
+   - Accessibility: reduced motion keeps feedback but drops movement.
+   ========================================================================== */
+:root{--su-ease:cubic-bezier(.22,1,.36,1);--su-press:cubic-bezier(.3,.7,.4,1)}
+
+/* Motion: settle smoothly, no linear starts/stops on interactive UI */
+.su-site :is(a,button,summary,.su-ncard,.su-card,.su-roster-card,.su-xcard,.su-promo,.su-player,.su-table-card,.su-fixture,.su-contact-reason,.su-sponsor,.su-sponsor-card,.su-season-jumps a,.su-record-section,.su-story-card),
+.su-site :is(.su-ncard-img img,.su-xcard img,.su-promo img,.su-player img,.su-match-gallery img,.su-story-image img){transition-timing-function:var(--su-ease)}
+
+/* Response: instant press feedback, on pointer-down */
+.su-site :is(a,button,summary,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html .su-site :is(.su-club-btn,.su-btn,.su-btn-solid,.su-btn-line,.su-hero-btn,.su-rail-btn,.su-recap-btn,.su-card-link,.su-result-go,.su-dot,.su-select-trigger,.su-record-tabs button,.su-match-sections a,.su-season-jumps a,.su-footer-social a):active{transform:scale(.96);transition:transform 90ms var(--su-press)}
+html .su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player,.su-roster-card,.su-fixture,.su-contact-reason,.su-story-card,.su-table-card,.su-sponsor-card,.su-video):active{transform:scale(.985);transition:transform 120ms var(--su-press)}
+html .su-site .su-video:active .su-video-play{transform:scale(.92)}
+.su-contact-native :is(button[type="submit"],input[type="submit"]):active{transform:scale(.97)}
+
+/* Type: tracking tightens as size grows, body stays neutral */
+.su-site h1{line-height:1.02;text-wrap:balance}
+.su-site h2{letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+.su-site h3{letter-spacing:-.012em;text-wrap:balance}
+.su-slide-title{letter-spacing:-.022em;text-wrap:balance}
+.su-site :is(p,li,.su-ncard-title,.su-card-title){text-wrap:pretty}
+.su-site small,.su-site .su-club-eyebrow{letter-spacing:.005em}
+
+/* Numbers line up: scores, tables, stats, dates */
+.su-site :is(.su-table,.su-club-score,.su-mw-score,.su-result-score,.su-tk-score,.su-timeline-score,.su-stat-num,.su-record-metrics,.su-club-season-facts b,.su-join-timeline small,time){font-variant-numeric:tabular-nums}
+
+/* Smooth in-page jumps, unless the visitor prefers less motion */
+html:has(.su-site){scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html:has(.su-site){scroll-behavior:auto}
+  html .su-site :is(a,button,.su-ncard,.su-xcard,.su-promo,.su-player,.su-roster-card,.su-fixture,.su-video,.su-table-card):is(:hover,:active){transform:none!important}
+  html .su-site :is(.su-club-btn,.su-btn,.su-btn-solid,.su-recap-btn,.su-hero-btn):active{opacity:.85}
+}

@@ -123,3 +123,12 @@ html.su-glass :is(.su-join-page .su-join-steps small:before,.su-dot-fill){
   box-shadow:inset 0 0 4px rgba(255,170,178,.6),0 3px 8px -3px rgba(190,32,57,.55);
 }
 html.su-glass .su-season-recap .su-video{--ring:var(--r-photo)}
+
+/* Accessibility: frostier/solid glass when transparency is reduced, defined edges for higher contrast */
+@media (prefers-reduced-transparency:reduce){
+  html.su-glass *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  html.su-glass :is(.su-home .su-card,.su-club-season-facts>div,.su-match-events:not(.su-timeline),.su-record-metrics,.su-record-leaders,.su-record-callout,.su-about-upl,.su-sponsor-opportunity,.su-article-widget,.su-join-page .su-join-steps li,.su-join-page .su-join-faqs details){background:#eef0f2!important}
+}
+@media (prefers-contrast:more){
+  html.su-glass :is(.su-home .su-card,.su-ncard,.su-roster-card,.su-fixture,.su-club-season-facts>div,.su-join-page .su-join-steps li,.su-join-page .su-join-faqs details,.su-record-section,.su-site .su-recap-btn){background:#fff!important;border:1px solid #6b6e75!important}
+}
