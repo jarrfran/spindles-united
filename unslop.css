@@ -94,7 +94,7 @@ body:has(.su-home) .sqs-button-element--primary,body:has(.su-home) .newsletter-f
 
 /* ---------- Motion: small, explanatory, one curve ---------- */
 .su-site :is(.su-ncard,.su-roster-card,.su-table-card,.su-contact-reason,.su-sponsor):hover{transform:translateY(-1px)!important}
-.su-site :is(.su-ncard-img img,.su-xcard img,.su-promo img,.su-player img,.su-match-gallery img){transition:transform .4s var(--u-ease)!important}
+.su-site :is(.su-ncard-img img,.su-xcard img,.su-promo img,.su-player img,.su-match-gallery img){transition:transform .3s var(--u-ease)!important}
 .su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player):hover img{transform:scale(1.02)!important}
 .su-tk-dot{box-shadow:none!important}
 

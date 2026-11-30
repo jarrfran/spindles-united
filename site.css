@@ -4,8 +4,8 @@
    Every selector is scoped under a .su-* wrapper so it can't affect Squarespace's own blocks. */
 
 /* Hold space while a page section loads so the layout doesn't jump */
-[data-su]:empty { min-height: 60vh; background: #0d0d0e; }
-[data-su="home"]:empty { min-height: 100vh; }
+[data-su]:empty { min-height: 60svh; background: #0d0d0e; }
+[data-su="home"]:empty { min-height: 100svh; }
 
 /* ================= HOME (v6) ================= */
 /* ===== Brand tokens ===== */
@@ -1069,8 +1069,8 @@ body:has([data-su="stats"]) main [data-section-id="6a8d19ae65b29e0bb75cb3cd"]{di
 .su-sponsor-intro{max-width:800px;margin-bottom:42px}.su-sponsors-page h2{font-size:clamp(30px,4vw,48px)}.su-sponsor-intro>p:not(.su-club-eyebrow),.su-sponsor-opportunity>p:not(.su-club-eyebrow){font-size:16px;line-height:1.8;color:#62656c;margin:22px 0}
 .su-partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.su-partner{padding:26px;border:1px solid #e0e2e6;border-radius:18px;background:#fff;min-width:0}.su-partner-logo{display:grid;place-items:center;height:160px;margin-bottom:25px}.su-partner-logo img{max-width:100%;max-height:140px;object-fit:contain;width:auto}.su-site .su-partner h3{font:700 23px/1.3 var(--su-body);margin-bottom:12px}.su-partner>p{font-size:13px;color:#777;line-height:1.8;margin-bottom:20px}.su-sponsor-opportunity{padding:48px;margin-top:60px;background:#f1f2f4;border-radius:20px}
 /* Replace visible loading labels with a quiet, full-height skeleton. */
-[data-su][aria-busy=true]:empty{min-height:76vh;background:linear-gradient(180deg,#171719 0%,#33171d 25%,#f3f3f5 72%,#fff 100%)}
-.su-club-loading{position:relative;min-height:76vh!important;padding:0!important;font-size:0!important;color:transparent!important;background:linear-gradient(180deg,#171719,#30161c 28%,#e4e5e8 68%,#fff);overflow:hidden}
+[data-su][aria-busy=true]:empty{min-height:76svh;background:linear-gradient(180deg,#171719 0%,#33171d 25%,#f3f3f5 72%,#fff 100%)}
+.su-club-loading{position:relative;min-height:76svh!important;padding:0!important;font-size:0!important;color:transparent!important;background:linear-gradient(180deg,#171719,#30161c 28%,#e4e5e8 68%,#fff);overflow:hidden}
 .su-club-loading:after{content:"";position:absolute;left:max(24px,calc((100% - 1180px)/2));top:110px;width:min(500px,75%);height:96px;border-radius:14px;background:linear-gradient(90deg,#ffffff0c,#ffffff25,#ffffff0c);background-size:200% 100%;animation:su-skeleton 1.6s ease-in-out infinite}
 @keyframes su-skeleton{to{background-position:-200% 0}}
 .su-site:not(:has(.su-club-loading)){animation:su-public-enter .22s ease-out}
@@ -1177,7 +1177,7 @@ body:has([data-su="stats"]) main [data-section-id="6a8d19ae65b29e0bb75cb3cd"]{di
 
 /* Response: instant press feedback, on pointer-down */
 .su-site :is(a,button,summary,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-html .su-site :is(.su-club-btn,.su-btn,.su-btn-solid,.su-btn-line,.su-hero-btn,.su-rail-btn,.su-recap-btn,.su-card-link,.su-result-go,.su-dot,.su-select-trigger,.su-record-tabs button,.su-match-sections a,.su-season-jumps a,.su-footer-social a):active{transform:scale(.96);transition:transform 90ms var(--su-press)}
+html .su-site :is(.su-club-btn,.su-btn,.su-btn-solid,.su-btn-line,.su-hero-btn,.su-rail-btn,.su-recap-btn,.su-card-link,.su-result-go,.su-dot,.su-select-trigger,.su-record-tabs button,.su-match-sections a,.su-season-jumps a,.su-footer-social a):active{transform:scale(.97);transition:transform 120ms var(--su-press)}
 html .su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player,.su-roster-card,.su-fixture,.su-contact-reason,.su-story-card,.su-table-card,.su-sponsor-card,.su-video):active{transform:scale(.985);transition:transform 120ms var(--su-press)}
 html .su-site .su-video:active .su-video-play{transform:scale(.92)}
 .su-contact-native :is(button[type="submit"],input[type="submit"]):active{transform:scale(.97)}
@@ -1199,4 +1199,19 @@ html:has(.su-site){scroll-behavior:smooth}
   html:has(.su-site){scroll-behavior:auto}
   html .su-site :is(a,button,.su-ncard,.su-xcard,.su-promo,.su-player,.su-roster-card,.su-fixture,.su-video,.su-table-card):is(:hover,:active){transform:none!important}
   html .su-site :is(.su-club-btn,.su-btn,.su-btn-solid,.su-recap-btn,.su-hero-btn):active{opacity:.85}
+}
+
+/* ==========================================================================
+   Design-engineering pass (Emil Kowalski's rules, Nov 30, 2026)
+   - Phones: a tap must not leave a card lifted or a photo zoomed (sticky hover).
+     Press feedback on :active stays.
+   - iOS zooms the page into any field under 16px and never zooms back out.
+   - No font inflation in landscape.
+   ========================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (hover:none),(pointer:coarse){
+  html .su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player,.su-roster-card,.su-table-card,.su-contact-reason,.su-sponsor,.su-story-card,.su-store-card,.su-btn-solid):hover:not(:active){transform:none!important}
+  html .su-site :is(.su-ncard,.su-xcard,.su-promo,.su-player,.su-roster-card,.su-match-gallery a,.su-story-card,.su-store-card):hover img{transform:none!important}
+  html .su-site :is(.su-table-card,.su-result):hover svg{transform:none!important}
+  .su-site :is(input,select,textarea){font-size:16px!important}
 }
