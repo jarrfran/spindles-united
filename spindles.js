@@ -133,7 +133,7 @@
             clearTimeout(st.show);
             if (e.data === 1) {
               var from = e.target.getCurrentTime();
-              (function wait() { st.show = setTimeout(function () { var t = 0; try { t = e.target.getCurrentTime(); } catch (err) {} if (t - from < 1.6) return wait(); st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 250); })();
+              (function wait() { st.show = setTimeout(function () { var t = 0; try { t = e.target.getCurrentTime(); } catch (err) {} if (t - from < 2.8) return wait(); st.played = true; slide.classList.remove('su-yt-fallback'); box.classList.add('is-playing'); }, 250); })();
             }
             else if (e.data !== 3) box.classList.remove('is-playing');
           },
