@@ -332,6 +332,29 @@
     }).catch(function () { /* retain verified static results */ });
   }
 
+
+  /* A shorter, white match ticker above every page header (home keeps its own). */
+  function globalTicker() {
+    if (document.querySelector('.su-home')) return;
+    var hero = document.querySelector('.su-club-hero,.su-profile-hero');
+    if (!hero) return;
+    var prev = hero.previousElementSibling;
+    if (prev && prev.classList.contains('su-ticker-lite')) return;
+    document.querySelectorAll('.su-ticker-lite').forEach(function (n) { n.remove(); });
+    var nav = document.createElement('nav');
+    nav.className = 'su-ticker su-ticker-lite';
+    nav.setAttribute('aria-label', 'Recent match results, newest first');
+    nav.innerHTML = '<div class="su-tk-viewport" tabindex="0" aria-label="Swipe or use arrow keys to browse results"><div class="su-tk-track"></div></div>';
+    hero.before(nav);
+    initTicker(nav);
+  }
+  (function () {
+    var raf = 0;
+    function sched() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; globalTicker(); }); }
+    function start() { new MutationObserver(sched).observe(document.body, { childList: true, subtree: true }); sched(); }
+    if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  })();
+
   var hlsReady;
   function getHls() {
     if (window.Hls) return Promise.resolve(window.Hls);

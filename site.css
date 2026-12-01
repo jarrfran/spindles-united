@@ -1215,3 +1215,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   html .su-site :is(.su-table-card,.su-result):hover svg{transform:none!important}
   .su-site :is(input,select,textarea){font-size:16px!important}
 }
+
+/* ==========================================================================
+   Global header, Nov 30, 2026
+   1. A shorter white match ticker sits above every page header (home keeps the dark one)
+   2. Articles get a plain header: white, black title, no photo or fade; the featured photo
+      sits under the title in the story column
+   ========================================================================== */
+.su-ticker.su-ticker-lite{--su-ticker-h:68px;height:68px;background:#fff!important;border-bottom:1px solid rgba(17,17,19,.08);box-shadow:none;overflow:hidden}
+.su-ticker-lite .su-tk-viewport{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:100%;display:flex;align-items:center;cursor:grab;
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%)}
+.su-ticker-lite .su-tk-viewport::-webkit-scrollbar{display:none}
+.su-ticker-lite .su-tk-track{animation:none;height:auto}
+.su-ticker-lite .su-tk-list{gap:8px;padding-right:8px}
+.su-ticker-lite .su-tk-list:first-child{padding-left:16px}
+.su-ticker-lite .su-tk-item{flex:none;display:flex;flex-direction:column;justify-content:center;gap:4px;width:158px;height:52px;padding:6px 10px;box-sizing:border-box;border-radius:10px;background:#f5f5f6;border:1px solid rgba(17,17,19,.07);color:#111113;font-family:var(--su-body);text-decoration:none;transition:background-color .15s ease,border-color .15s ease}
+@media (hover:hover) and (pointer:fine){.su-ticker-lite .su-tk-item:hover{background:#ececee;border-color:rgba(17,17,19,.14)}}
+.su-ticker-lite .su-tk-item:active{transform:scale(.97);transition:transform 120ms cubic-bezier(.23,1,.32,1)}
+.su-ticker-lite .su-tk-card-head{font-size:9px;color:#6d6f73}
+.su-ticker-lite .su-tk-match{gap:2px}
+.su-ticker-lite .su-tk-team{grid-template-columns:minmax(0,1fr) 14px 20px;gap:6px;font-size:11px;font-weight:500}
+.su-ticker-lite .su-tk-team img{width:14px;height:14px}
+.su-ticker-lite .su-tk-goals{min-height:15px;font-size:10.5px;background:#fff;border:1px solid rgba(17,17,19,.1);color:#111113;border-radius:4px}
+@media (max-width:760px){.su-ticker.su-ticker-lite{height:62px}.su-ticker-lite .su-tk-item{width:148px;height:48px}}
+
+/* Plain article header */
+.su-article-page .su-club-hero{background:#fff!important;background-image:none!important;color:#111113;min-height:0!important;padding:clamp(40px,5vw,64px) 0 clamp(20px,2.4vw,28px)!important}
+.su-article-page .su-club-hero:before,.su-article-page .su-club-hero:after{display:none!important}
+.su-article-page .su-club-hero h1{color:#111113!important;max-width:22ch}
+.su-article-page .su-club-hero .su-club-eyebrow{color:#d21f2b!important;opacity:1}
+.su-article-page .su-club-hero p{color:#55575b!important}
+.su-article-page .su-article-main{margin-top:0!important}
