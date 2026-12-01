@@ -387,9 +387,73 @@
     hero.before(nav);
     liteTicker(nav);
   }
+
+  /* ---------- Load-in motion (Dec 1, 2026) ----------
+     Cards, widgets and header text rise in as they come into view, a short stagger per group.
+     Big stat numbers count up once. The results strip slides in as one piece.
+     Nothing moves for visitors who ask for reduced motion, and nothing is hidden if this script never runs. */
+  var SU_REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var RV_SEL = ['.su-club-heading>div>*', '.su-club-heading>.su-season-picker', '.su-club-season-facts>div', '.su-join-steps li', '.su-join-note', '.su-roster-toolbar', '.su-roster-card',
+    '.su-fixture', '.su-story-card', '.su-ncard', '.su-xcard', '.su-promo', '.su-home .su-card', '.su-table-card', '.su-stat', '.su-mw',
+    '.su-sponsor-card', '.su-sponsor-intro', '.su-partner', '.su-contact-reason', '.su-contact-direct', '.su-record-tabs', '.su-record-metrics', '.su-record-section',
+    '.su-record-leader', '.su-timeline-card', '.su-season-jumps', '.su-season-story', '.su-about-intro', '.su-article-widget', '.su-article-feature', '.su-store-card',
+    '.su-join-section', '.su-join-faqs details', '.su-table tbody tr'].join(',');
+  var CU_SEL = '.su-stat-v,.su-stat-value,.su-club-season-facts b';
+  var CU_RE = /^([+\-−]?)(\d{1,3}(?:,\d{3})+|\d+)(%?)$/;
+  function countUp(el) {
+    var m = CU_RE.exec(el.textContent.trim());
+    if (!m) return;
+    var target = +m[2].replace(/,/g, '');
+    if (m[2].length === 4 && target >= 1900 && target <= 2100) return; // years stay put
+    if (target < 2) return;
+    var t0 = 0, dur = Math.min(1400, 700 + target * 6), fmt = m[2].indexOf(',') > -1;
+    function frame(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = Math.round(target * e);
+      el.textContent = m[1] + (fmt ? v.toLocaleString('en-US') : v) + m[3];
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    el.textContent = m[1] + '0' + m[3];
+    requestAnimationFrame(frame);
+  }
+  var rvIO = null, cuIO = null;
+  if (!SU_REDUCE && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('su-motion');
+    rvIO = new IntersectionObserver(function (entries) {
+      var shown = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      shown.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
+      shown.forEach(function (el, i) {
+        rvIO.unobserve(el);
+        var d = Math.min(i * 55, 440);
+        el.style.setProperty('--rv-d', d + 'ms');
+        el.setAttribute('data-rv', 'in');
+        setTimeout(function () { el.removeAttribute('data-rv'); el.style.removeProperty('--rv-d'); }, d + 800);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    cuIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { cuIO.unobserve(e.target); setTimeout(function () { countUp(e.target); }, 150); } });
+    }, { threshold: 0.4 });
+  }
+  function reveal() {
+    if (!rvIO) return;
+    document.querySelectorAll(RV_SEL).forEach(function (el) {
+      if (el.__suRv) return;
+      el.__suRv = 1;
+      if (el.closest('.su-ticker-lite,.su-ticker')) return;
+      var p = el.parentElement && el.parentElement.closest('[data-rv=""]');
+      if (p) return; // its container is already rising in
+      el.setAttribute('data-rv', '');
+      rvIO.observe(el);
+    });
+    document.querySelectorAll(CU_SEL).forEach(function (el) {
+      if (el.__suCu) return;
+      el.__suCu = 1;
+      cuIO.observe(el);
+    });
+  }
   (function () {
     var raf = 0;
-    function sched() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; globalTicker(); }); }
+    function sched() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; globalTicker(); reveal(); }); }
     function start() { new MutationObserver(sched).observe(document.body, { childList: true, subtree: true }); sched(); }
     if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
   })();
