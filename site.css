@@ -1222,36 +1222,39 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
    2. Articles get a plain header: white, black title, no photo or fade; the featured photo
       sits under the title in the story column
    ========================================================================== */
-.su-ticker-lite{position:relative;z-index:4;background:#111213;border-bottom:1px solid #ffffff0c;font-family:var(--su-body)}
-.su-tkl-wrap{display:flex;align-items:center;gap:10px;height:102px;box-sizing:border-box}
-.su-tkl-arrow{flex:none;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid #383b3d;background:linear-gradient(180deg,#242628,#1a1c1e);box-shadow:inset 0 1px 0 #ffffff08;color:#e8e8e8;cursor:pointer;transition:opacity .2s ease,border-color .15s ease}
-.su-tkl-arrow svg{width:16px;height:16px}
+/* Results strip, modelled on The Athletic's score strip in a dark style:
+   flush cells split by hairlines, no cards, plain scores, short and quiet under the menu */
+.su-ticker-lite{position:relative;z-index:4;background:#111213;border-bottom:1px solid #ffffff0f;font-family:var(--su-body)}
+.su-tkl-wrap{display:flex;align-items:stretch;height:60px;box-sizing:border-box;gap:0}
+.su-tkl-arrow{flex:none;display:grid;place-items:center;width:28px;padding:0;border:0;border-radius:0;background:#18191b;color:#c9cacd;cursor:pointer;transition:opacity .15s ease,color .15s ease}
+.su-tkl-arrow.is-prev{margin-right:1px}
+.su-tkl-arrow.is-next{margin-left:1px}
+.su-tkl-arrow svg{width:14px;height:14px}
 .su-tkl-arrow.is-prev svg{transform:scaleX(-1)}
-@media (hover:hover) and (pointer:fine){.su-tkl-arrow:hover{border-color:#55585b}}
-.su-tkl-arrow:active{transform:scale(.94)}
-.su-ticker-lite.is-start .su-tkl-arrow.is-prev,.su-ticker-lite.is-end .su-tkl-arrow.is-next{opacity:0;pointer-events:none}
-.su-tkl-viewport{flex:1;min-width:0;height:100%;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;cursor:grab;
-  --fl:32px;--fr:32px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+@media (hover:hover) and (pointer:fine){.su-tkl-arrow:hover{color:#fff;background:#1f2022}}
+.su-ticker-lite.is-start .su-tkl-arrow.is-prev,.su-ticker-lite.is-end .su-tkl-arrow.is-next{visibility:hidden}
+.su-tkl-viewport{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;cursor:grab;
+  --fl:20px;--fr:20px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
 .su-ticker-lite.is-start .su-tkl-viewport{--fl:0px}
 .su-ticker-lite.is-end .su-tkl-viewport{--fr:0px}
 .su-tkl-viewport::-webkit-scrollbar{display:none}
-.su-tkl-viewport:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:10px}
-.su-tkl-list{display:flex;gap:12px;margin-left:auto}
-/* Cards: the home ticker's cards and height, with abbreviations */
-.su-ticker-lite .su-tk-item{flex:none;scroll-snap-align:end;display:flex;flex-direction:column;justify-content:center;gap:8px;width:156px;height:84px;padding:12px 14px;box-sizing:border-box;border-radius:12px;
-  background:linear-gradient(180deg,#242628,#1a1c1e);border:1px solid #383b3d;box-shadow:inset 0 1px 0 #ffffff08;color:#e8e8e8;text-decoration:none;transition:border-color .15s ease}
-@media (hover:hover) and (pointer:fine){.su-ticker-lite .su-tk-item:hover{background:linear-gradient(180deg,#303235,#242628);border-color:#55585b}}
-.su-ticker-lite .su-tk-item:active{transform:scale(.97);transition:transform 120ms cubic-bezier(.23,1,.32,1)}
-.su-ticker-lite .su-tk-card-head{display:flex;justify-content:space-between;gap:8px;font-size:9px;line-height:1;color:#a9abad}
-.su-ticker-lite .su-tk-card-head time{font-weight:700}
-.su-ticker-lite .su-tk-match{display:grid;gap:6px}
-.su-ticker-lite .su-tk-team{display:grid;grid-template-columns:18px minmax(0,1fr) 24px;align-items:center;gap:8px;font-size:12px;font-weight:700;line-height:1;letter-spacing:.03em}
-.su-ticker-lite .su-tk-team img{width:18px;height:18px;object-fit:contain}
+.su-tkl-viewport:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.su-tkl-list{display:flex;gap:1px;margin-left:auto}
+.su-ticker-lite .su-tk-item{flex:none;scroll-snap-align:end;display:flex;flex-direction:column;justify-content:center;gap:4px;width:124px;height:100%;padding:0 12px;box-sizing:border-box;border:0;border-radius:0;background:#18191b;box-shadow:none;color:#e9e9ea;text-decoration:none;transition:background-color .15s ease}
+@media (hover:hover) and (pointer:fine){.su-ticker-lite .su-tk-item:hover{background:#1f2022}}
+.su-ticker-lite .su-tk-item:active{transform:none;background:#232427}
+.su-ticker-lite .su-tk-card-head{display:flex;justify-content:space-between;gap:6px;font-size:10px;line-height:1;color:#8d8f93;margin-bottom:1px}
+.su-ticker-lite .su-tk-card-head time{font-weight:500}
+.su-ticker-lite .su-tk-match{display:grid;gap:3px}
+.su-ticker-lite .su-tk-team{display:grid;grid-template-columns:15px minmax(0,1fr) auto;align-items:center;gap:7px;font-size:12px;font-weight:600;line-height:1.1;letter-spacing:.02em}
+.su-ticker-lite .su-tk-team img{width:15px;height:15px;object-fit:contain}
 .su-ticker-lite .su-tk-name{overflow:hidden;white-space:nowrap}
-.su-ticker-lite .su-tk-goals{display:grid;place-items:center;height:20px;font-size:12px;font-weight:700;background:#303336;border:1px solid #43474a;color:#f4f4f4;border-radius:4px;font-variant-numeric:tabular-nums;letter-spacing:0}
-.su-ticker-lite .su-tkl-more{align-items:center;justify-content:center;gap:8px;color:#fff;font-size:12px;font-weight:700;text-align:center}
-.su-ticker-lite .su-tkl-more svg{width:20px;height:20px;color:#e0313c}
-@media (max-width:760px){.su-tkl-wrap{gap:8px}.su-tkl-arrow{width:30px;height:30px}.su-ticker-lite .su-tk-item{width:146px;padding:12px}}
+.su-ticker-lite .su-tk-goals{display:block;height:auto;min-height:0;padding:0;background:none;border:0;border-radius:0;color:#fff;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0}
+.su-ticker-lite .su-tk-team.is-loser .su-tk-name,.su-ticker-lite .su-tk-team.is-loser .su-tk-goals{color:#7d7f83;opacity:1}
+.su-ticker-lite .su-tk-team.is-loser img{opacity:.55}
+.su-ticker-lite .su-tkl-more{width:96px;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:600;line-height:1.25;color:#c9cacd;background:#1d1e20}
+@media (hover:hover) and (pointer:fine){.su-ticker-lite .su-tkl-more:hover{color:#fff}}
+@media (max-width:760px){.su-tkl-wrap{height:56px}.su-ticker-lite .su-tk-item{width:112px;padding:0 10px}}
 
 /* Plain article header */
 .su-article-page .su-club-hero{background:#fff!important;background-image:none!important;color:#111113;min-height:0!important;padding:clamp(32px,3.6vw,48px) 0 clamp(20px,2.4vw,28px)!important}

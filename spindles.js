@@ -364,7 +364,7 @@
         var spoken = m.homeScore == null ? 'No contest: ' + m.home + ' vs ' + m.away : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
         return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
       }).join('');
-      list.insertAdjacentHTML('afterbegin', '<a class="su-tk-item su-tkl-more" href="/schedule"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Full Schedule</span></a>');
+      list.insertAdjacentHTML('afterbegin', '<a class="su-tk-item su-tkl-more" href="/schedule"><span>Full<br>Schedule</span></a>');
       viewport.scrollLeft = viewport.scrollWidth;
       edges();
     }).catch(function () { nav.hidden = true; });
