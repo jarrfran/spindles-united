@@ -346,7 +346,7 @@
     window.addEventListener('pointerup', function () { down = false; });
     viewport.addEventListener('click', function (e) { if (drag) { e.preventDefault(); drag = false; } }, true);
     viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    function edges() { nav.classList.toggle('is-start', viewport.scrollLeft <= 2); }
+    function edges() { nav.classList.toggle('is-start', viewport.scrollLeft <= 2); nav.classList.toggle('is-end', viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2); }
     viewport.addEventListener('scroll', edges, { passive: true });
     getClubArchive().then(function (data) {
       var matches = Object.keys(data.schedules).flatMap(function (y) { return data.schedules[y].matches; });
@@ -374,9 +374,9 @@
     if (prev && prev.classList.contains('su-ticker-lite')) return;
     document.querySelectorAll('.su-ticker-lite').forEach(function (n) { n.remove(); });
     var nav = document.createElement('nav');
-    nav.className = 'su-ticker-lite is-start';
+    nav.className = 'su-ticker-lite is-start is-end';
     nav.setAttribute('aria-label', 'Recent results');
-    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><a class="su-tkl-all" href="/schedule"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Full Schedule</span></a><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div></div>';
+    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><a class="su-tkl-all" href="/schedule">Full Schedule ' + ARROW + '</a><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div></div>';
     hero.before(nav);
     liteTicker(nav);
   }
