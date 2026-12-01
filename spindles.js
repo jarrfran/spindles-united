@@ -369,6 +369,13 @@
       edges();
     }).catch(function () { nav.hidden = true; });
   }
+  function makeLiteNav() {
+    var nav = document.createElement('nav');
+    nav.className = 'su-ticker-lite is-start is-end';
+    nav.setAttribute('aria-label', 'Recent results');
+    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><div class="su-tkl-panel"><button class="su-tkl-arrow is-prev" type="button" aria-label="Older results">' + ARROW + '</button><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div><button class="su-tkl-arrow is-next" type="button" aria-label="Newer results">' + ARROW + '</button></div></div>';
+    return nav;
+  }
   function globalTicker() {
     if (document.querySelector('.su-home')) return;
     var hero = document.querySelector('.su-club-hero,.su-profile-hero');
@@ -376,10 +383,7 @@
     var prev = hero.previousElementSibling;
     if (prev && prev.classList.contains('su-ticker-lite')) return;
     document.querySelectorAll('.su-ticker-lite').forEach(function (n) { n.remove(); });
-    var nav = document.createElement('nav');
-    nav.className = 'su-ticker-lite is-start is-end';
-    nav.setAttribute('aria-label', 'Recent results');
-    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><div class="su-tkl-panel"><button class="su-tkl-arrow is-prev" type="button" aria-label="Older results">' + ARROW + '</button><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div><button class="su-tkl-arrow is-next" type="button" aria-label="Newer results">' + ARROW + '</button></div></div>';
+    var nav = makeLiteNav();
     hero.before(nav);
     liteTicker(nav);
   }
@@ -466,7 +470,7 @@
       };
       setHeader(); window.addEventListener('resize', setHeader);
 
-      initTicker(root);
+      (function(){var old=root.querySelector('.su-ticker');if(old){var nav=makeLiteNav();old.replaceWith(nav);liteTicker(nav);}else{initTicker(root);}})();
       initStatVideos(root);
 
       var hero = root.querySelector('#su-hero');
