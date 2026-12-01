@@ -333,7 +333,37 @@
   }
 
 
-  /* A shorter, white match ticker above every page header (home keeps its own). */
+  /* Compact dark results strip above every page header (home keeps its own ticker).
+     Content width, a Full Schedule button on the left, the last 10 matches with the newest on the right.
+     No automatic movement: swipe or drag back through older games. */
+  function liteTicker(nav) {
+    var viewport = nav.querySelector('.su-tkl-viewport'), list = nav.querySelector('.su-tkl-list');
+    var down = false, drag = false, startX = 0, startScroll = 0;
+    viewport.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; drag = false; startX = e.clientX; startScroll = viewport.scrollLeft; });
+    window.addEventListener('pointermove', function (e) { if (!down) return; if (Math.abs(e.clientX - startX) > 5) drag = true; if (drag) { e.preventDefault(); viewport.scrollLeft = startScroll + startX - e.clientX; } });
+    window.addEventListener('pointerup', function () { down = false; });
+    viewport.addEventListener('click', function (e) { if (drag) { e.preventDefault(); drag = false; } }, true);
+    viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    function edges() { nav.classList.toggle('is-start', viewport.scrollLeft <= 2); }
+    viewport.addEventListener('scroll', edges, { passive: true });
+    getClubArchive().then(function (data) {
+      var matches = Object.keys(data.schedules).flatMap(function (y) { return data.schedules[y].matches; });
+      matches.sort(function (a, b) { return b.date.localeCompare(a.date); });
+      matches = matches.slice(0, 10).reverse();
+      list.innerHTML = matches.map(function (m) {
+        var d = new Date(m.date + 'T12:00:00');
+        var label = m.note || m.competition.replace(/UPL |CDSL /g, '').replace('Matchweek ', 'MW ');
+        var winner = m.winner || (m.homeScore != null && m.awayScore != null && m.homeScore !== m.awayScore ? (m.homeScore > m.awayScore ? 'home' : 'away') : null);
+        function row(side) {
+          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '"><span class="su-tk-name">' + esc(m[side]) + '</span><img src="' + esc(m[side + 'Crest']) + '?format=100w" alt=""><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
+        }
+        var spoken = m.homeScore == null ? 'No contest: ' + m.home + ' vs ' + m.away : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
+        return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
+      }).join('');
+      viewport.scrollLeft = viewport.scrollWidth;
+      edges();
+    }).catch(function () { nav.hidden = true; });
+  }
   function globalTicker() {
     if (document.querySelector('.su-home')) return;
     var hero = document.querySelector('.su-club-hero,.su-profile-hero');
@@ -342,11 +372,11 @@
     if (prev && prev.classList.contains('su-ticker-lite')) return;
     document.querySelectorAll('.su-ticker-lite').forEach(function (n) { n.remove(); });
     var nav = document.createElement('nav');
-    nav.className = 'su-ticker su-ticker-lite';
-    nav.setAttribute('aria-label', 'Recent match results, newest first');
-    nav.innerHTML = '<div class="su-tk-viewport" tabindex="0" aria-label="Swipe or use arrow keys to browse results"><div class="su-tk-track"></div></div>';
+    nav.className = 'su-ticker-lite is-start';
+    nav.setAttribute('aria-label', 'Recent results');
+    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><a class="su-tkl-all" href="/schedule"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Full Schedule</span></a><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div></div>';
     hero.before(nav);
-    initTicker(nav);
+    liteTicker(nav);
   }
   (function () {
     var raf = 0;
