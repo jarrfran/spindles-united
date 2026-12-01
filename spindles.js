@@ -362,7 +362,7 @@
           return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '"><img src="' + esc(m[side + 'Crest']) + '?format=100w" alt=""><span class="su-tk-name" title="' + esc(m[side]) + '">' + esc(abbr(m[side])) + '</span><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
         }
         var spoken = m.homeScore == null ? 'No contest: ' + m.home + ' vs ' + m.away : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
-        return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
+        return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
       }).join('');
       list.insertAdjacentHTML('afterbegin', '<a class="su-tk-item su-tkl-more" href="/schedule"><span>Full<br>Schedule</span></a>');
       viewport.scrollLeft = viewport.scrollWidth;
