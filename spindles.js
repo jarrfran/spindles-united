@@ -336,6 +336,8 @@
   /* Compact dark results strip above every page header (home keeps its own ticker).
      Content width, a Full Schedule button on the left, the last 10 matches with the newest on the right.
      No automatic movement: swipe or drag back through older games. */
+  var ABBR = {'Spindles':'SPI','Patroon':'PAT','USG':'USG','Lakers':'LAK','Collar City':'COL','Mohawk City':'MOH','Back Heel FC':'BHF','Beestera':'BEE','Deathwish':'DTH','FCSB':'FCSB','Highlanders':'HIG','Ligon FC':'LIG','Motherland Bros':'MOB','Rascals':'RAS','Vassi Realty':'VAS'};
+  function abbr(name) { return ABBR[name] || String(name || '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); }
   function liteTicker(nav) {
     var viewport = nav.querySelector('.su-tkl-viewport'), list = nav.querySelector('.su-tkl-list');
     var down = false, drag = false, startX = 0, startScroll = 0;
@@ -355,7 +357,7 @@
         var label = m.note || m.competition.replace(/UPL |CDSL /g, '').replace('Matchweek ', 'MW ');
         var winner = m.winner || (m.homeScore != null && m.awayScore != null && m.homeScore !== m.awayScore ? (m.homeScore > m.awayScore ? 'home' : 'away') : null);
         function row(side) {
-          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '"><span class="su-tk-name">' + esc(m[side]) + '</span><img src="' + esc(m[side + 'Crest']) + '?format=100w" alt=""><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
+          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '"><img src="' + esc(m[side + 'Crest']) + '?format=100w" alt=""><span class="su-tk-name" title="' + esc(m[side]) + '">' + esc(abbr(m[side])) + '</span><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
         }
         var spoken = m.homeScore == null ? 'No contest: ' + m.home + ' vs ' + m.away : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
         return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
