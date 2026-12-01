@@ -336,8 +336,9 @@
   /* Compact dark results strip above every page header (home keeps its own ticker).
      Content width, a Full Schedule button on the left, the last 10 matches with the newest on the right.
      No automatic movement: swipe or drag back through older games. */
-  var ABBR = {'Spindles':'SPI','Patroon':'PAT','USG':'USG','Lakers':'LAK','Collar City':'COL','Mohawk City':'MOH','Back Heel FC':'BHF','Beestera':'BEE','Deathwish':'DTH','FCSB':'FCSB','Highlanders':'HIG','Ligon FC':'LIG','Motherland Bros':'MOB','Rascals':'RAS','Vassi Realty':'VAS'};
+  var ABBR = {'Spindles':'SUN','Patroon':'PAT','USG':'USG','Lakers':'SLSC','Collar City':'CCFC','Mohawk City':'MCFC','Back Heel FC':'BHFC','Beestera':'BEE','Deathwish':'DW','FCSB':'FCSB','Highlanders':'HIG','Ligon FC':'LFC','Motherland Bros':'MB','Rascals':'RAS','Vassi Realty':'VR'};
   function abbr(name) { return ABBR[name] || String(name || '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase(); }
+  window.SUAbbr = abbr;
   function liteTicker(nav) {
     var viewport = nav.querySelector('.su-tkl-viewport'), list = nav.querySelector('.su-tkl-list');
     var down = false, drag = false, startX = 0, startScroll = 0;
@@ -347,6 +348,7 @@
     viewport.addEventListener('click', function (e) { if (drag) { e.preventDefault(); drag = false; } }, true);
     viewport.addEventListener('dragstart', function (e) { e.preventDefault(); });
     function edges() { nav.classList.toggle('is-start', viewport.scrollLeft <= 2); nav.classList.toggle('is-end', viewport.scrollLeft >= viewport.scrollWidth - viewport.clientWidth - 2); }
+    nav.querySelectorAll('.su-tkl-arrow').forEach(function (b) { b.addEventListener('click', function () { viewport.scrollBy({ left: (b.classList.contains('is-prev') ? -1 : 1) * Math.max(170, viewport.clientWidth * .7), behavior: 'smooth' }); }); });
     viewport.addEventListener('scroll', edges, { passive: true });
     getClubArchive().then(function (data) {
       var matches = Object.keys(data.schedules).flatMap(function (y) { return data.schedules[y].matches; });
@@ -362,6 +364,7 @@
         var spoken = m.homeScore == null ? 'No contest: ' + m.home + ' vs ' + m.away : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
         return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
       }).join('');
+      list.insertAdjacentHTML('afterbegin', '<a class="su-tk-item su-tkl-more" href="/schedule"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 8.5h14M7 2.75v3.5M13 2.75v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Full Schedule</span></a>');
       viewport.scrollLeft = viewport.scrollWidth;
       edges();
     }).catch(function () { nav.hidden = true; });
@@ -376,7 +379,7 @@
     var nav = document.createElement('nav');
     nav.className = 'su-ticker-lite is-start is-end';
     nav.setAttribute('aria-label', 'Recent results');
-    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><a class="su-tkl-all" href="/schedule">Full Schedule ' + ARROW + '</a><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div></div>';
+    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><button class="su-tkl-arrow is-prev" type="button" aria-label="Older results">' + ARROW + '</button><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div><button class="su-tkl-arrow is-next" type="button" aria-label="Newer results">' + ARROW + '</button></div>';
     hero.before(nav);
     liteTicker(nav);
   }
