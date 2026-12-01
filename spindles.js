@@ -379,7 +379,7 @@
     var nav = document.createElement('nav');
     nav.className = 'su-ticker-lite is-start is-end';
     nav.setAttribute('aria-label', 'Recent results');
-    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><button class="su-tkl-arrow is-prev" type="button" aria-label="Older results">' + ARROW + '</button><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div><button class="su-tkl-arrow is-next" type="button" aria-label="Newer results">' + ARROW + '</button></div>';
+    nav.innerHTML = '<div class="su-club-wrap su-tkl-wrap"><div class="su-tkl-panel"><button class="su-tkl-arrow is-prev" type="button" aria-label="Older results">' + ARROW + '</button><div class="su-tkl-viewport" tabindex="0" aria-label="Last 10 results, newest on the right. Swipe or scroll for older games"><div class="su-tkl-list"></div></div><button class="su-tkl-arrow is-next" type="button" aria-label="Newer results">' + ARROW + '</button></div></div>';
     hero.before(nav);
     liteTicker(nav);
   }
