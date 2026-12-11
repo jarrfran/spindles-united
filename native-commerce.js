@@ -25,7 +25,15 @@
   if(!bar)return;
   bar.hidden=!(isStore||count>0);
   var show=!bar.hidden;if(main&&main.classList.contains('su-commerce-offset')!==show)main.classList.toggle('su-commerce-offset',show);
-  var header=document.querySelector('#header');if(header)bar.style.top=header.getBoundingClientRect().height+'px';
+  var header=document.querySelector('#header'),hh=header?header.getBoundingClientRect().height:0;bar.style.top=hh+'px';
+  var back=bar.querySelector('a:not(.su-commerce-cart)');if(back)back.hidden=/^\/store(?:-1)?\/?$/.test(location.pathname);
+  if(main){
+   if(show){
+    /* Push the page down by exactly what the header and this bar cover, whatever their heights on this screen */
+    var cur=parseFloat(getComputedStyle(main).marginTop)||0,natural=main.getBoundingClientRect().top+window.scrollY-cur,need=Math.max(0,Math.round(hh+bar.offsetHeight-natural));
+    if(Math.abs(need-cur)>1)main.style.setProperty('margin-top',need+'px','important');
+   }else if(main.style.marginTop){main.style.removeProperty('margin-top');}
+  }
   var badge=bar.querySelector('.su-commerce-count'),link=bar.querySelector('.su-commerce-cart');
   if(badge.textContent!==String(count))badge.textContent=String(count);
   badge.hidden=count===0;
@@ -33,6 +41,7 @@
  }
  window.addEventListener('message',function(e){if(e.origin===location.origin&&drawer&&e.source===drawer.querySelector('iframe').contentWindow&&e.data&&e.data.type==='su-native-cart-count')updateCount(e.data.count);});
  window.addEventListener('resize',updateBar);
+ window.addEventListener('load',updateBar);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(updateBar);
  window.addEventListener('storage',function(e){if(e.key==='su-native-cart-count')updateCount(e.newValue);});
  function openCart(){
   if(embedded)return;
