@@ -1,5 +1,5 @@
 /* Spindles Women's player interest form (unlisted page, data-su="women").
-   - Buttons with data-w-open open the form in a pop-up. Linking to the page with #interest-form opens it straight away.
+   - The form sits on the page inside [data-w-form]. Buttons with data-w-open scroll to it. Linking with #interest-form jumps to it.
    - Submissions go to the "Spindles Women's Interest" Google Sheet through its Apps Script web app (CONFIG.endpoint),
      which saves the answers as a new row and emails everyone on its notify list. Source: forms/women-interest.gs
    To change the form: edit FIELDS below. New columns appear in the sheet automatically. */
@@ -39,40 +39,31 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   var CSS = '' +
-    '.su-wf{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:rgba(10,10,11,.55);opacity:0;transition:opacity .25s cubic-bezier(.23,1,.32,1)}' +
-    '.su-wf.is-open{opacity:1}' +
-    '.su-wf-card{position:relative;width:min(720px,100%);max-height:min(88vh,920px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#161616;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.35);font-family:var(--su-body,arboria,Arial,sans-serif);transform:scale(.96);transition:transform .25s cubic-bezier(.23,1,.32,1)}' +
-    '.su-wf.is-open .su-wf-card{transform:none}' +
-    '.su-wf-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:24px 28px 18px;background:#fff;border-bottom:1px solid #ececee}' +
-    '.su-wf-head small{display:block;color:#d21f2b;font-size:13px;font-weight:600}' +
-    '.su-wf-head h2{margin:6px 0 0;font-size:clamp(24px,3vw,30px);line-height:1.1}' +
-    '.su-wf-x{flex:none;width:40px;height:40px;border-radius:12px;border:1px solid #e2e2e4;background:#f6f6f7;font-size:22px;line-height:1;color:#161616;cursor:pointer}' +
-    '.su-wf-x:active{transform:scale(.95)}' +
-    '.su-wf-body{padding:8px 28px 28px}' +
-    '.su-wf-sec{margin-top:22px}.su-wf-sec h3{font-size:15px;margin:0 0 12px;color:#5d6066;font-weight:600}' +
-    '.su-wf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}' +
+    '.su-wf-card{background:#fff;color:#161616;border:1px solid #e2e2e4;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04);font-family:var(--su-body,arboria,Arial,sans-serif)}' +
+    '.su-wf-body{padding:clamp(8px,2vw,12px) clamp(22px,4vw,40px) clamp(26px,4vw,40px)}' +
+    '.su-wf-sec{margin-top:26px}.su-wf-sec h3{font-size:15px;margin:0 0 14px;color:#5d6066;font-weight:600;letter-spacing:0;text-transform:none}' +
+    '.su-wf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}' +
     '.su-wf-f{display:flex;flex-direction:column;gap:7px;min-width:0}.su-wf-f.wide{grid-column:1/-1}' +
     '.su-wf-f>label,.su-wf-f>span.su-wf-l{font-size:14px;font-weight:600}.su-wf-f i{font-style:normal;color:#d21f2b;margin-left:3px}' +
     '.su-wf-f small{color:#6b6d71;font-size:12px;line-height:1.5}' +
-    '.su-wf-f input:not([type=checkbox]),.su-wf-f select,.su-wf-f textarea{box-sizing:border-box;width:100%;min-height:48px;padding:12px 14px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;color:#161616;font:16px/1.4 var(--su-body,arboria,Arial,sans-serif)}' +
-    '.su-wf-f textarea{min-height:120px;resize:vertical}' +
+    '.su-wf-f input:not([type=checkbox]),.su-wf-f select,.su-wf-f textarea{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;color:#161616;font:16px/1.4 var(--su-body,arboria,Arial,sans-serif);transition:border-color .15s ease,background-color .15s ease}' +
+    '.su-wf-f textarea{min-height:130px;resize:vertical}' +
     '.su-wf-f input:focus-visible,.su-wf-f select:focus-visible,.su-wf-f textarea:focus-visible{outline:2px solid #d21f2b;outline-offset:2px;border-color:#d21f2b;background:#fff}' +
     '.su-wf-checks{display:flex;flex-wrap:wrap;gap:8px}' +
-    '.su-wf-checks label{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none}' +
+    '.su-wf-checks label{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none}' +
     '.su-wf-checks label:has(input:checked){border-color:#d21f2b;background:#fff3f4}' +
     '.su-wf-checks input,.su-wf-one input{accent-color:#d21f2b;width:18px;height:18px}' +
     '.su-wf-one{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:500;cursor:pointer}' +
     '.su-wf-f.is-bad input,.su-wf-f.is-bad select,.su-wf-f.is-bad textarea,.su-wf-f.is-bad .su-wf-checks label{border-color:#c4202b}' +
     '.su-wf-f.is-bad>small.su-wf-err{display:block;color:#c4202b}.su-wf-err{display:none}' +
-    '.su-wf .su-wf-go,.su-wf .su-wf-close{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:12px;border:1px solid rgba(0,0,0,.5);background:linear-gradient(180deg,#d6414b 0%,#ce1d29 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.3);color:#fff;font:700 15px/1 var(--su-body,arboria,Arial,sans-serif);letter-spacing:-.01em;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),filter .15s ease}' +
-    '.su-wf .su-wf-go:hover,.su-wf .su-wf-close:hover{filter:brightness(1.06) saturate(1.05)}.su-wf .su-wf-go:active,.su-wf .su-wf-close:active{transform:scale(.97);filter:brightness(.96)}.su-wf .su-wf-go:disabled{opacity:.6;cursor:default}' +
     '.su-wf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
-    '.su-wf-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:26px}' +
+    '.su-wf-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid #ececee}' +
     '.su-wf-msg{color:#c4202b;font-size:14px}' +
-    '.su-wf-done{text-align:center;padding:48px 28px 56px}.su-wf-done b{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#d21f2b;color:#fff;font-size:26px}' +
-    '.su-wf-done h3{font-size:26px;margin:18px 0 0}.su-wf-done p{color:#5d6066;margin:10px auto 24px;max-width:40ch;line-height:1.6}' +
-    '@media (max-width:640px){.su-wf{padding:0;place-items:end stretch}.su-wf-card{width:100%;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0;transform:translateY(24px)}.su-wf-grid{grid-template-columns:1fr}.su-wf-head{padding:20px 20px 14px}.su-wf-body{padding:4px 20px calc(24px + env(safe-area-inset-bottom,0px))}}' +
-    '@media (prefers-reduced-motion:reduce){.su-wf,.su-wf-card{transition:opacity .15s ease!important;transform:none!important}}';
+    '.su-wf-go{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:12px;border:1px solid rgba(0,0,0,.5);background:linear-gradient(180deg,#d6414b 0%,#ce1d29 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.3);color:#fff;font:700 16px/1 var(--su-body,arboria,Arial,sans-serif);letter-spacing:-.01em;cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1),filter .15s ease}' +
+    '@media (hover:hover) and (pointer:fine){.su-wf-go:hover{filter:brightness(1.06) saturate(1.05)}}.su-wf-go:active{transform:scale(.97);filter:brightness(.96)}.su-wf-go:disabled{opacity:.6;cursor:default}' +
+    '.su-wf-done{text-align:center;padding:56px 28px 60px;outline:none}.su-wf-done b{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#d21f2b;color:#fff;font-size:26px}' +
+    '.su-wf-done h3{font-size:26px;margin:18px 0 0;color:#161616}.su-wf-done p{color:#5d6066;margin:10px auto 0;max-width:40ch;line-height:1.6}' +
+    '@media (max-width:640px){.su-wf-grid{grid-template-columns:1fr}.su-wf-go{width:100%}}';
 
   function fieldHTML(fd) {
     var id = fd._id, star = fd.req ? '<i aria-hidden="true">*</i>' : '', help = fd.help ? '<small id="' + id + '-h">' + esc(fd.help) + '</small>' : '';
@@ -92,15 +83,14 @@
     return '<div class="' + cls + '" data-f="' + id + '"><label for="' + id + '">' + esc(fd.label) + star + '</label>' + input + help + err + '</div>';
   }
 
-  var ov = null, lastFocus = null;
   function formHTML() {
-    return '<form class="su-wf-form" novalidate><div class="su-wf-head"><div><small>Spindles Women’s</small><h2 id="su-wf-title">Player Interest Form</h2></div><button type="button" class="su-wf-x" aria-label="Close">×</button></div>' +
-      '<div class="su-wf-body">' + SECTIONS.map(function (s) {
+    return '<form class="su-wf-form" novalidate><div class="su-wf-body">' + SECTIONS.map(function (s) {
         return '<div class="su-wf-sec">' + (s.title ? '<h3>' + esc(s.title) + '</h3>' : '') + '<div class="su-wf-grid">' + s.fields.map(fieldHTML).join('') + '</div></div>';
       }).join('') +
       '<div class="su-wf-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
-      '<div class="su-wf-foot"><button type="submit" class="su-club-btn su-stream-btn su-wf-go">Submit</button><span class="su-wf-msg" role="alert" hidden></span></div></div></form>';
+      '<div class="su-wf-foot"><button type="submit" class="su-wf-go">Submit Interest</button><span class="su-wf-msg" role="alert" hidden></span></div></div></form>';
   }
+  function reduce() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function val(fd, form) {
     if (fd.type === 'checks') return Array.prototype.filter.call(form.querySelectorAll('input[name="' + fd._id + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }).join(', ');
     var el = form.querySelector('#' + fd._id);
@@ -124,36 +114,13 @@
     }
     return !bad;
   }
-  function close() {
-    if (!ov) return;
-    var o = ov; ov = null;
-    o.classList.remove('is-open');
-    document.documentElement.style.overflow = '';
-    setTimeout(function () { o.remove(); }, 260);
-    if (location.hash === '#interest-form') history.replaceState(null, '', location.pathname + location.search);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function open() {
-    if (ov) return;
-    lastFocus = document.activeElement;
-    ov = document.createElement('div');
-    ov.className = 'su-wf';
-    ov.innerHTML = '<div class="su-wf-card" role="dialog" aria-modal="true" aria-labelledby="su-wf-title">' + formHTML() + '</div>';
-    document.body.appendChild(ov);
-    document.documentElement.style.overflow = 'hidden';
-    requestAnimationFrame(function () { requestAnimationFrame(function () { if (ov) ov.classList.add('is-open'); }); });
-    var card = ov.querySelector('.su-wf-card'), form = ov.querySelector('form');
-    ov.addEventListener('mousedown', function (e) { if (e.target === ov) close(); });
-    ov.querySelector('.su-wf-x').onclick = close;
-    ov.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
-      if (e.key !== 'Tab') return;
-      var f = Array.prototype.filter.call(card.querySelectorAll('button,input,select,textarea,a[href]'), function (x) { return !x.disabled && x.tabIndex !== -1 && x.offsetParent !== null; });
-      if (!f.length) return;
-      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-    });
-    form.addEventListener('input', function (e) { var b = e.target.closest('.su-wf-f.is-bad'); if (b) b.classList.remove('is-bad'); });
+
+  /* The form sits on the page inside [data-w-form]. Buttons with data-w-open scroll to it. */
+  function mount(card) {
+    card.innerHTML = formHTML();
+    var form = card.querySelector('form');
+    function unbad(e) { var b = e.target.closest('.su-wf-f.is-bad'); if (b) b.classList.remove('is-bad'); }
+    form.addEventListener('input', unbad); form.addEventListener('change', unbad);
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('.su-wf-msg'); msg.hidden = true;
@@ -167,23 +134,26 @@
         .then(function (r) { return r.json(); })
         .then(function (j) {
           if (!j || !j.ok) throw new Error((j && j.error) || 'failed');
-          card.innerHTML = '<div class="su-wf-head"><div><small>Spindles Women’s</small><h2 id="su-wf-title">Player Interest Form</h2></div><button type="button" class="su-wf-x" aria-label="Close">×</button></div>' +
-            '<div class="su-wf-done" role="status"><b aria-hidden="true">✓</b><h3>Thanks, ' + esc(first) + '. You’re on the list.</h3><p>We’ll be in touch at ' + esc(email) + ' as plans for Spindles Women’s come together.</p><button type="button" class="su-club-btn su-stream-btn su-wf-close">Done</button></div>';
-          card.querySelectorAll('.su-wf-x,.su-wf-close').forEach(function (b) { b.onclick = close; });
-          card.scrollTop = 0; card.querySelector('.su-wf-close').focus();
+          card.innerHTML = '<div class="su-wf-done" role="status" tabindex="-1"><b aria-hidden="true">✓</b><h3>Thanks, ' + esc(first) + '. You’re on the list.</h3><p>We’ll be in touch at ' + esc(email) + ' as plans for Spindles Women’s come together.</p></div>';
+          card.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'center' });
+          card.querySelector('.su-wf-done').focus({ preventScroll: true });
         })
         .catch(function () {
-          btn.disabled = false; btn.textContent = 'Submit';
+          btn.disabled = false; btn.textContent = 'Submit Interest';
           msg.textContent = 'Sorry, that didn’t go through. Please try again in a moment.'; msg.hidden = false;
         });
     });
-    setTimeout(function () { var i = form.querySelector('input'); if (i) i.focus({ preventScroll: true }); }, 60);
+  }
+  function goToForm(root, focus) {
+    var sec = root.querySelector('#interest-form'); if (!sec) return;
+    sec.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+    if (focus) setTimeout(function () { var i = sec.querySelector('input'); if (i) i.focus({ preventScroll: true }); }, reduce() ? 50 : 600);
   }
 
   window.SUWomen = function (root) {
     if (!document.getElementById('su-wf-css')) { var st = document.createElement('style'); st.id = 'su-wf-css'; st.textContent = CSS; document.head.appendChild(st); }
-    root.addEventListener('click', function (e) { if (e.target.closest('[data-w-open]')) { e.preventDefault(); open(); } });
-    if (location.hash === '#interest-form' || location.hash === '#form') setTimeout(open, 300);
+    root.querySelectorAll('[data-w-form]').forEach(mount);
+    root.addEventListener('click', function (e) { if (e.target.closest('[data-w-open]')) { e.preventDefault(); goToForm(root, true); } });
+    if (location.hash === '#interest-form' || location.hash === '#form') setTimeout(function () { goToForm(root, false); }, 400);
   };
-  window.SUWomen.open = open;
 })();
