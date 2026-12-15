@@ -140,6 +140,11 @@ function doPost(e) {
   }
 }
 
+/* Run once from the editor if Google asks again for permission to send email. */
+function checkEmail() {
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), 'Spindles Women\'s form: email check', 'Emails from the Spindles Women\'s interest form are working.');
+}
+
 function doGet() { return json_({ ok: true, service: 'Spindles Women\'s interest form' }); }
 
 function lastDataRow_(sh) {
