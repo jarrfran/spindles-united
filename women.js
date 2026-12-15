@@ -50,6 +50,7 @@
     '.su-wf-f textarea{min-height:130px;resize:vertical}' +
     '.su-wf-f input:focus-visible,.su-wf-f select:focus-visible,.su-wf-f textarea:focus-visible{outline:2px solid #d21f2b;outline-offset:2px;border-color:#d21f2b;background:#fff}' +
     '.su-wf-checks{display:flex;flex-wrap:wrap;gap:8px}' +
+    '.su-wf-card input[type=checkbox]{min-height:0!important;height:18px!important;width:18px!important;margin:0!important;padding:0!important;flex:none}' +
     '.su-wf-card .su-wf-checks label{min-height:0!important;height:auto!important;margin:0!important;line-height:1.2!important;}' +
     '.su-wf-checks label{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none}' +
     '.su-wf-checks label:has(input:checked){border-color:#d21f2b;background:#fff3f4}' +
