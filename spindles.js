@@ -377,7 +377,7 @@
     return nav;
   }
   function globalTicker() {
-    if (document.querySelector('.su-home')) return;
+    if (document.querySelector('.su-home,.su-women-page')) return;
     var hero = document.querySelector('.su-club-hero,.su-profile-hero');
     if (!hero) return;
     var prev = hero.previousElementSibling;
@@ -640,6 +640,13 @@
     api.onerror=function(){el.innerHTML='<p>The store could not connect. Please refresh.</p>';};document.head.appendChild(api);
   };
 
+  /* Spindles Women's: unlisted page. Keep it out of search results and load its pop-up form. */
+  INIT.women=function(el){
+    if(!document.querySelector('meta[name="robots"][content*="noindex"]')){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);}
+    function go(){if(window.SUWomen)window.SUWomen(el);}
+    if(window.SUWomen){go();return;}
+    var script=document.createElement('script');script.src=BASE+'women.js?v='+V;script.onload=go;document.head.appendChild(script);
+  };
   INIT.join=function(el){if(window.SUJoin){window.SUJoin(el);return;}var script=document.createElement('script');script.src=BASE+'join.js?v='+V;script.onload=function(){if(window.SUJoin)window.SUJoin(el);};document.head.appendChild(script);};
   INIT.about=function(){};
   INIT.history=function(el){INIT.seasons(el);};
