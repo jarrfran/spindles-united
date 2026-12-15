@@ -10,7 +10,8 @@
  * To change who gets emailed: edit NOTIFY below, save, then Deploy → Manage deployments → Edit → New version → Deploy.
  */
 var NOTIFY = [
-  // 'name@example.com',
+  // Add one address per line, e.g. 'name@example.com',
+  // Left empty, it emails the Google account that owns this sheet.
 ];
 var SHEET_NAME = 'Responses';
 
@@ -47,6 +48,7 @@ function doPost(e) {
     }
 
     var to = NOTIFY.filter(function (x) { return /@/.test(x); });
+    if (!to.length) { try { to = [Session.getEffectiveUser().getEmail()]; } catch (e) {} } // no list yet: email the sheet's owner
     if (to.length) {
       var name = clean_(data.name) || 'A player';
       var rows = fields.map(function (f) {
