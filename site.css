@@ -1334,3 +1334,7 @@ html.su-motion .su-ticker-lite .su-tk-item:nth-last-child(4){animation-delay:.25
 html.su-motion .su-ticker-lite .su-tk-item:nth-last-child(5){animation-delay:.29s}
 html.su-motion .su-ticker-lite .su-tk-item:nth-last-child(6){animation-delay:.33s}
 html.su-motion .su-ticker-lite .su-tk-item:nth-last-child(7){animation-delay:.37s}
+
+/* Contact: no side photo; the form card spans the full content width */
+.sqs-block.su-contact-native.su-contact-with-film{grid-template-columns:1fr!important}
+.su-contact-film{display:none!important}
