@@ -23,7 +23,7 @@
   function header(type,year,years,current,match) {
     var seasonPhotos=SEASON_PHOTOS[year]||SEASON_PHOTOS[current]||SEASON_PHOTOS[2026];
     var photo=seasonPhotos[type]+'?format=1500w';
-    var title=type==='schedule'?'Matches & Results':'Meet the Spins';
+    var title=type==='schedule'?'Matches & Results.':'Meet the Spins.';
     return '<div class="su-club-hero"><img class="su-club-hero-photo" src="'+photo+'" alt="" fetchpriority="high"><div class="su-club-wrap su-club-heading"><div><p class="su-club-eyebrow">'+year+' Season</p><h1 tabindex="-1">'+title+'</h1><p>'+ (type==='schedule'?'Every match. Every season. Follow the Spins.':'The players behind the crest. Our club, past and present.')+'</p></div><label class="su-season-picker">Season<select data-season aria-label="Choose '+type+' season">'+years.map(function(y){return '<option value="'+y+'"'+(String(y)===String(year)?' selected':'')+'>'+y+(+y===current?' · Current':'')+'</option>';}).join('')+'</select></label></div></div>';
   }
   function chevron() {return '<svg class="su-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';}

@@ -16,12 +16,9 @@
     var un=false;try{var uq=location.search.match(/[?&]unslop=(0|1)/);if(uq)sessionStorage.setItem('su-unslop',uq[1]);un=sessionStorage.getItem('su-unslop')!=='0';}catch(e){un=!/[?&]unslop=0/.test(location.search);}
     if(un&&!document.getElementById('su-unslop-style')){var ul=document.createElement('link');ul.rel='stylesheet';ul.id='su-unslop-style';ul.href=BASE+'unslop.css?v='+V;document.head.appendChild(ul);document.documentElement.classList.add('su-unslop');}
     if(un)on=false;
-    // The uplny.com look: loaded last, on by default. ?look=old turns it off for that tab, ?look=upl back on.
-    var upl=true;try{var lq=location.search.match(/[?&]look=(old|upl)/);if(lq)sessionStorage.setItem('su-look',lq[1]);upl=sessionStorage.getItem('su-look')!=='old';}catch(e){upl=!/[?&]look=old/.test(location.search);}
-    if(upl&&!document.getElementById('su-upl-style')){document.documentElement.classList.add('su-upl');var ll=document.createElement('link');ll.rel='stylesheet';ll.id='su-upl-style';ll.href=BASE+'upl.css?v='+V;document.head.appendChild(ll);}
     var hv=false;try{var hq=location.search.match(/[?&]header=(new|old)/);if(hq)sessionStorage.setItem('su-header',hq[1]);hv=sessionStorage.getItem('su-header')==='new';}catch(e){hv=/[?&]header=new/.test(location.search);}
     if(hv&&!document.getElementById('su-hv2-style')){var hl=document.createElement('link');hl.rel='stylesheet';hl.id='su-hv2-style';hl.href=BASE+'header-v2.css?v='+V;document.head.appendChild(hl);document.documentElement.classList.add('su-hv2');}
-    if((hv||upl)&&!window.__suHv3){window.__suHv3=1;(function(){var root=document.documentElement,raf=0,ro=window.ResizeObserver?new ResizeObserver(function(){sched();}):null,watched=null;
+    if(hv&&!window.__suHv3){window.__suHv3=1;(function(){var root=document.documentElement,raf=0,ro=window.ResizeObserver?new ResizeObserver(function(){sched();}):null,watched=null;
       function first(w){var c=w&&w.firstElementChild;while(c&&(/^(SCRIPT|STYLE|TEMPLATE)$/.test(c.tagName)||c.offsetHeight===0))c=c.nextElementSibling;return c;}
       function run(){raf=0;var h=document.querySelector('.su-club-hero');var m=h&&h.nextElementSibling;
         document.querySelectorAll('.su-hv3-lift').forEach(function(e){e.classList.remove('su-hv3-lift');});
