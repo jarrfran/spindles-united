@@ -1,7 +1,7 @@
 /**
  * Spindles Women's player interest form: Google Apps Script backend.
  *
- * Lives in the "Spindles Women's Interest" Google Sheet (Extensions → Apps Script).
+ * Lives in the "Spindles Women's Interest 2027" Google Sheet (jarron@spindlesunited.com) (Extensions → Apps Script).
  * Deployed as a web app (Execute as: Me, Who has access: Anyone). The page's women.js posts each submission here.
  * Each submission:
  *   1. is added as a new row on the "Responses" tab (new questions become new columns automatically)

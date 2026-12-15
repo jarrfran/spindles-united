@@ -7,7 +7,7 @@
   if (window.SUWomen) return;
 
   var CONFIG = {
-    endpoint: 'https://script.google.com/macros/s/AKfycbyeeO4BblbwsMM-h-KrAAxkLqcx4u_CaoHT4oP0Nis0taR3RAhYKPr2jRBED40HydtNug/exec' // Web app URL of the Apps Script (ends in /exec). Empty = form shows a "not switched on yet" note.
+    endpoint: 'https://script.google.com/macros/s/AKfycbydsEVn0ghW1Sd8YYu0ljyc8QAOTtqS8Nw0HleGJOPcCV17nCs8Zq11jrtxQP1E3dCz/exec' // Web app URL of the Apps Script (ends in /exec). Empty = form shows a "not switched on yet" note.
   };
 
   var POSITIONS = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward'];
