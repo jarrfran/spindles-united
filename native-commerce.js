@@ -25,6 +25,8 @@
   if(!bar)return;
   bar.hidden=!(isStore||count>0);
   var show=!bar.hidden;if(main&&main.classList.contains('su-commerce-offset')!==show)main.classList.toggle('su-commerce-offset',show);
+  /* The page is pushed down as a whole below, so the first section must not add Squarespace's own header gap on top of it */
+  var firstSection=main&&main.querySelector('.page-section');if(firstSection&&firstSection.classList.contains('su-commerce-first')!==show)firstSection.classList.toggle('su-commerce-first',show);
   var header=document.querySelector('#header'),hh=header?header.getBoundingClientRect().height:0;bar.style.top=hh+'px';
   var back=bar.querySelector('a:not(.su-commerce-cart)');if(back)back.hidden=/^\/store(?:-1)?\/?$/.test(location.pathname);
   if(main){
