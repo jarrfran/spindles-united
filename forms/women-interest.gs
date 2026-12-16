@@ -13,7 +13,8 @@
 var NOTIFY = [
   'jarron@spindlesunited.com',
   'jordan@spindlesunited.com',
-  'jadesso.10@gmail.com'
+  'jadesso.10@gmail.com',
+  'manny.oduor@yahoo.com'
 ];
 var SHEET_NAME = 'Responses';
 
