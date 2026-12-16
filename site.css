@@ -1349,3 +1349,29 @@ html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-news
 html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-newsletter,.newsletter-form,.form-wrapper) input[type="checkbox"]:not(#su-x):focus-visible{outline:2px solid #d21f2b!important;outline-offset:2px!important}
 @media (hover:hover) and (pointer:fine){html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-newsletter,.newsletter-form,.form-wrapper) input[type="checkbox"]:not(#su-x):not(:checked):hover{border-color:#85878e!important}}
 @media (prefers-reduced-motion:reduce){html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-newsletter,.newsletter-form,.form-wrapper) input[type="checkbox"]:not(#su-x),html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-newsletter,.newsletter-form,.form-wrapper) input[type="checkbox"]:not(#su-x)::before{transition:none!important}html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-newsletter,.newsletter-form,.form-wrapper) input[type="checkbox"]:not(#su-x):active{transform:none!important}}
+
+/* v25 — Page headers end on a clean edge, and the first row of content sits across it.
+   --su-lap is how far that first row rises into the header (about half its height). */
+.su-site{--su-lap:52px;--su-hero-gap:68px}
+.su-site.su-record-page{--su-lap:28px}
+.su-site.su-seasons-page{--su-lap:29px}
+.su-site.su-contact-page{--su-lap:54px}
+.su-site.su-women-page{--su-lap:0px}
+.su-club-hero{padding-bottom:calc(var(--su-hero-gap) + var(--su-lap))}
+.su-club-hero:after{display:none}
+.su-club-main,.su-record-book-main,.su-contact-intro{margin-top:calc(-1 * var(--su-lap));padding-top:0;z-index:2}
+@media(max-width:680px){
+ .su-site{--su-lap:44px;--su-hero-gap:56px}
+ .su-site.su-schedule-page{--su-lap:36px}.su-site.su-record-page{--su-lap:24px}.su-site.su-seasons-page{--su-lap:26px}.su-site.su-contact-page{--su-lap:48px}.su-site.su-women-page{--su-lap:0px}
+ .su-club-hero{padding-bottom:calc(var(--su-hero-gap) + var(--su-lap))}
+ .su-club-main,.su-record-book-main,.su-contact-intro{margin-top:calc(-1 * var(--su-lap))}
+}
+
+/* Site header and results strip: one dark-to-light gradient from the top of the page down to the page header. */
+#header{background:linear-gradient(180deg,#09090a 0%,#141416 100%)!important}
+.su-ticker-lite{background:linear-gradient(180deg,#141416 0%,#222226 100%);border-bottom-color:#ffffff12}
+.su-tkl-panel{background:#ffffff0a;border-color:#ffffff17;box-shadow:inset 0 1px 0 #ffffff08}
+.su-tkl-arrow.is-prev,.su-tkl-arrow.is-next,.su-ticker-lite .su-tk-item{border-color:#ffffff14}
+@media (hover:hover) and (pointer:fine){.su-tkl-arrow:hover,.su-ticker-lite .su-tk-item:hover{background:#ffffff0d}}
+.su-ticker-lite .su-tk-item:active{background:#ffffff14}
+.su-roster-page .su-roster-toolbar label{color:#e9e9ea!important}
