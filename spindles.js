@@ -405,7 +405,8 @@
     '.su-about-story', '.su-about-editorial', '.su-about-break', '.su-about-columns', '.su-about-crest', '.su-about-next', '.su-founder-grid>*',
     '.su-sponsor-opportunity', '.su-w-intro>*', '.su-w-points>li', '.su-w-form .su-w-head', '.su-wf-card',
     '.su-footer-col', '.su-footer-bottom', '.su-footer-social', '.su-roster-page .su-club-main h2', '.su-about-founders>.su-club-eyebrow', '.su-about-founders>h2', '.su-home .su-sponsors .su-btn',
-    '.su-record-table-wrap', '.su-profile-nav', '.su-profile-identity>*'].join(',');
+    '.su-record-table-wrap', '.su-profile-nav', '.su-profile-identity>*', '.su-news-filters', '.su-news-more', '.su-article-copy', '.su-article-back',
+    '.su-store-hero .su-club-wrap>*', '.su-store-section-head', '.su-store-controls', '.su-store-search', '.su-store-kits', '.su-store-visit'].join(',');
   var CU_SEL = '.su-stat-v,.su-stat-value,.su-club-season-facts b';
   var CU_RE = /^([+\-−]?)(\d{1,3}(?:,\d{3})+|\d+)(%?)$/;
   function countUp(el) {

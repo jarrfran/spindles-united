@@ -1324,7 +1324,7 @@ html.su-motion [data-rv="in"]{opacity:1;transform:none;transition:opacity .55s c
 html.su-motion .su-club-heading [data-rv]{transform:translate3d(0,12px,0)}
 html.su-motion tr[data-rv],html.su-motion tr[data-rv="in"]{transform:none}
 /* Header photos ease in behind the title */
-html.su-motion .su-club-hero-photo{animation:suHeroPhoto 1s cubic-bezier(.23,1,.32,1) both}
+html.su-motion .su-club-hero-photo,html.su-motion .su-store-hero-photo{animation:suHeroPhoto 1s cubic-bezier(.23,1,.32,1) both}
 @keyframes suHeroPhoto{from{filter:opacity(0);transform:scale(1.035)}to{filter:opacity(1);transform:none}}
 @keyframes suTkPanel{from{opacity:0;transform:translate3d(0,-8px,0)}}
 @keyframes suTkCell{from{opacity:0;transform:translate3d(14px,0,0)}}
