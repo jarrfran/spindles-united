@@ -397,7 +397,15 @@
     '.su-fixture', '.su-story-card', '.su-ncard', '.su-xcard', '.su-promo', '.su-home .su-card', '.su-table-card', '.su-stat', '.su-mw',
     '.su-sponsor-card', '.su-sponsor-intro', '.su-partner', '.su-contact-reason', '.su-contact-direct', '.su-record-tabs', '.su-record-metrics', '.su-record-section',
     '.su-record-leader', '.su-timeline-card', '.su-season-jumps', '.su-season-story', '.su-about-intro', '.su-article-widget', '.su-article-feature', '.su-store-card',
-    '.su-join-section', '.su-join-faqs details', '.su-table tbody tr'].join(',');
+    '.su-join-section', '.su-join-faqs details', '.su-table tbody tr',
+    /* Dec 15, 2026: everything else that used to just appear */
+    '.su-slide-copy', '.su-hero-ui', '.su-block-head', '.su-season-recap', '.su-player-rail', '.su-final-layout>*',
+    '.su-club-list-heading', '.su-match-month', '.su-club-source', '.su-news-heading', '.su-news-season-label', '.su-roster-count',
+    '.su-record-heading', '.su-record-callout', '.su-record-note', '.su-record-toolbar',
+    '.su-about-story', '.su-about-editorial', '.su-about-break', '.su-about-columns', '.su-about-crest', '.su-about-next', '.su-founder-grid>*',
+    '.su-sponsor-opportunity', '.su-w-intro>*', '.su-w-points>li', '.su-w-form .su-w-head', '.su-wf-card',
+    '.su-footer-col', '.su-footer-bottom', '.su-footer-social', '.su-roster-page .su-club-main h2', '.su-about-founders>.su-club-eyebrow', '.su-about-founders>h2', '.su-home .su-sponsors .su-btn',
+    '.su-record-table-wrap', '.su-profile-nav', '.su-profile-identity>*'].join(',');
   var CU_SEL = '.su-stat-v,.su-stat-value,.su-club-season-facts b';
   var CU_RE = /^([+\-−]?)(\d{1,3}(?:,\d{3})+|\d+)(%?)$/;
   function countUp(el) {
@@ -420,7 +428,8 @@
   if (!SU_REDUCE && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('su-motion');
     rvIO = new IntersectionObserver(function (entries) {
-      var shown = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+      // tall blocks (long tables, forms) count as in view once a strip of them shows, not 6% of their height
+      var shown = entries.filter(function (e) { return e.isIntersecting && (e.intersectionRatio >= 0.06 || e.intersectionRect.height >= 48); }).map(function (e) { return e.target; });
       shown.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return (ra.top - rb.top) || (ra.left - rb.left); });
       shown.forEach(function (el, i) {
         rvIO.unobserve(el);
@@ -429,7 +438,7 @@
         el.setAttribute('data-rv', 'in');
         setTimeout(function () { el.removeAttribute('data-rv'); el.style.removeProperty('--rv-d'); }, d + 800);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: [0, 0.004, 0.01, 0.02, 0.04, 0.06] });
     cuIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { cuIO.unobserve(e.target); setTimeout(function () { countUp(e.target); }, 150); } });
     }, { threshold: 0.4 });
