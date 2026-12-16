@@ -14,7 +14,7 @@ var NOTIFY = [
   'jarron@spindlesunited.com',
   'jordan@spindlesunited.com',
   'jadesso.10@gmail.com',
-  'manny.oduor@yahoo.com'
+  'mannyizme91@gmail.com'
 ];
 var SHEET_NAME = 'Responses';
 
@@ -33,6 +33,7 @@ var COLUMNS = [
   { h: 'Current or most recent club(s)', label: 'Club(s)', w: 190 },
   { h: 'Highlight video or profile link', label: 'Highlights', w: 200 },
   { h: 'Why do you want to play for Spindles?', label: 'Why Spindles', w: 320, wrap: true },
+  { h: 'Tell us more about you as a player and a person', label: 'About the player', w: 380, wrap: true },
   { h: 'Keep me posted with Spindles news and updates', label: 'News opt-in', w: 100 },
   { h: 'Notes', w: 260, wrap: true }
 ];
@@ -48,6 +49,11 @@ function setup() {
     else { sh = ss.insertSheet(SHEET_NAME, 0); }
   }
   var n = COLUMNS.length;
+  // a column added to COLUMNS later is inserted in place, so answers already on the sheet stay under their headers
+  for (var k = 0; k < n - 1 && k < sh.getMaxColumns(); k++) {
+    var have = String(sh.getRange(1, k + 1).getValue() || '');
+    if (have && have !== (COLUMNS[k].label || COLUMNS[k].h) && have === (COLUMNS[k + 1].label || COLUMNS[k + 1].h)) sh.insertColumnBefore(k + 1);
+  }
   if (sh.getMaxColumns() < n) sh.insertColumnsAfter(sh.getMaxColumns(), n - sh.getMaxColumns());
   if (sh.getMaxColumns() > n) sh.deleteColumns(n + 1, sh.getMaxColumns() - n);
   if (sh.getMaxRows() < 500) sh.insertRowsAfter(sh.getMaxRows(), 500 - sh.getMaxRows());

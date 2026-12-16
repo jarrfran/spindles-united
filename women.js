@@ -14,7 +14,7 @@
   var LEVELS = ['High school', 'Club / academy (ECNL, GA, etc.)', 'College: NCAA D1', 'College: NCAA D2', 'College: NCAA D3', 'College: NAIA / JUCO', 'Semi-pro / amateur league', 'Recreational'];
   function f(type, label, o) { o = o || {}; o.type = type; o.label = label; return o; }
   var SECTIONS = [
-    { title: 'About you', fields: [
+    { title: 'Tell us about you', fields: [
       f('text', 'First name', { req: true, auto: 'given-name' }),
       f('text', 'Last name', { req: true, auto: 'family-name' }),
       f('email', 'Email', { req: true, auto: 'email' }),
@@ -22,12 +22,13 @@
       f('number', 'Age', { req: true, small: true, min: 14, max: 60 }),
       f('text', 'City of residence during summer', { help: 'Spindles plays in Waterford, NY.' })
     ] },
-    { title: 'Your football', fields: [
+    { title: 'Player profile', fields: [
       f('checks', 'Position(s)', { req: true, options: POSITIONS, wide: true }),
       f('select', 'Highest level played', { req: true, options: LEVELS }),
       f('text', 'Current or most recent club(s)', { help: 'College, high school, club, amateur, etc.' }),
-      f('url', 'Highlight video or profile link', { placeholder: 'https://', wide: true }),
-      f('textarea', 'Why do you want to play for Spindles?', { wide: true })
+      f('url', 'Highlight video or profile link', { placeholder: 'https://', wide: true, note: 'If available' }),
+      f('textarea', 'Why do you want to play for Spindles?', { wide: true }),
+      f('textarea', 'Tell us more about you as a player and a person', { wide: true, tall: true, help: 'Your playing background, what you do away from football, anything that helps us get to know you. Write as much as you like.' })
     ] },
     { title: '', fields: [
       f('check', 'Keep me posted with Spindles news and updates', { wide: true })
@@ -41,21 +42,20 @@
   var CSS = '' +
     '.su-wf-card{background:#fff;color:#161616;border:1px solid #e2e2e4;border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04);font-family:var(--su-body,arboria,Arial,sans-serif)}' +
     '.su-wf-body{padding:clamp(8px,2vw,12px) clamp(22px,4vw,40px) clamp(26px,4vw,40px)}' +
-    '.su-wf-sec{margin-top:26px}.su-wf-sec h3{font-size:15px;margin:0 0 14px;color:#5d6066;font-weight:600;letter-spacing:0;text-transform:none}' +
+    '.su-wf-sec{margin-top:34px}.su-wf-card .su-wf-sec h3{font:700 clamp(20px,2vw,23px)/1.25 var(--su-body,arboria,Arial,sans-serif)!important;margin:0 0 18px;color:#161616;letter-spacing:-.01em!important;text-transform:none!important}' +
     '.su-wf-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}' +
     '.su-wf-f{display:flex;flex-direction:column;gap:7px;min-width:0}.su-wf-f.wide{grid-column:1/-1}' +
     '.su-wf-f>label,.su-wf-f>span.su-wf-l{font-size:14px;font-weight:600}.su-wf-f i{font-style:normal;color:#d21f2b;margin-left:3px}' +
-    '.su-wf-f small{color:#6b6d71;font-size:12px;line-height:1.5}' +
+    '.su-wf-f small{color:#6b6d71;font-size:12px;line-height:1.5}.su-wf-f .su-wf-note{margin-left:8px;color:#8a8c91;font-size:13px;font-weight:400}' +
     '.su-wf-f input:not([type=checkbox]),.su-wf-f select,.su-wf-f textarea{box-sizing:border-box;width:100%;min-height:50px;padding:12px 14px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;color:#161616;font:16px/1.4 var(--su-body,arboria,Arial,sans-serif);transition:border-color .15s ease,background-color .15s ease}' +
-    '.su-wf-f textarea{min-height:130px;resize:vertical}' +
+    '.su-wf-f textarea{min-height:130px;resize:vertical}.su-wf-f textarea.is-tall{min-height:200px}' +
     '.su-wf-f input:focus-visible,.su-wf-f select:focus-visible,.su-wf-f textarea:focus-visible{outline:2px solid #d21f2b;outline-offset:2px;border-color:#d21f2b;background:#fff}' +
     '.su-wf-checks{display:flex;flex-wrap:wrap;gap:8px}' +
-    '.su-wf-card input[type=checkbox]{min-height:0!important;height:18px!important;width:18px!important;margin:0!important;padding:0!important;flex:none}' +
     '.su-wf-card .su-wf-checks label{min-height:0!important;height:auto!important;margin:0!important;line-height:1.2!important;}' +
-    '.su-wf-checks label{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none}' +
+    '.su-wf-checks label{display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #d8d8db;border-radius:12px;background:#fafafa;font-size:15px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .16s ease,background-color .16s ease,transform .16s cubic-bezier(.23,1,.32,1)}.su-wf-checks label:active{transform:scale(.98)}' +
+    '@media (hover:hover) and (pointer:fine){.su-wf-checks label:hover{border-color:#b9bac0}.su-wf-checks label:has(input:checked):hover{border-color:#d21f2b}}' +
     '.su-wf-checks label:has(input:checked){border-color:#d21f2b;background:#fff3f4}' +
-    '.su-wf-checks input,.su-wf-one input{accent-color:#d21f2b;width:18px;height:18px}' +
-    '.su-wf-one{display:flex;align-items:flex-start;gap:10px;font-size:15px;font-weight:500;cursor:pointer}' +
+    '.su-wf-one{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer}' +
     '.su-wf-f.is-bad input,.su-wf-f.is-bad select,.su-wf-f.is-bad textarea,.su-wf-f.is-bad .su-wf-checks label{border-color:#c4202b}' +
     '.su-wf-f.is-bad>small.su-wf-err{display:block;color:#c4202b}.su-wf-err{display:none}' +
     '.su-wf-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}' +
@@ -68,7 +68,7 @@
     '@media (max-width:640px){.su-wf-grid{grid-template-columns:1fr}.su-wf-go{width:100%}}';
 
   function fieldHTML(fd) {
-    var id = fd._id, star = fd.req ? '<i aria-hidden="true">*</i>' : '', help = fd.help ? '<small id="' + id + '-h">' + esc(fd.help) + '</small>' : '';
+    var id = fd._id, star = (fd.req ? '<i aria-hidden="true">*</i>' : '') + (fd.note ? '<span class="su-wf-note">' + esc(fd.note) + '</span>' : ''), help = fd.help ? '<small id="' + id + '-h">' + esc(fd.help) + '</small>' : '';
     var desc = fd.help ? ' aria-describedby="' + id + '-h"' : '', req = fd.req ? ' required aria-required="true"' : '';
     var cls = 'su-wf-f' + (fd.wide || fd.type === 'textarea' ? ' wide' : '');
     var err = '<small class="su-wf-err">' + (fd.type === 'checks' ? 'Pick at least one.' : 'Please fill this in.') + '</small>';
@@ -77,7 +77,7 @@
     if (fd.type === 'check') return '<div class="' + cls + '" data-f="' + id + '"><label class="su-wf-one"><input type="checkbox" id="' + id + '" name="' + id + '" value="Yes">' + esc(fd.label) + '</label></div>';
     var input;
     if (fd.type === 'select') input = '<select id="' + id + '" name="' + id + '"' + req + desc + '><option value="">Choose one</option>' + fd.options.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>';
-    else if (fd.type === 'textarea') input = '<textarea id="' + id + '" name="' + id + '"' + req + desc + '></textarea>';
+    else if (fd.type === 'textarea') input = '<textarea id="' + id + '" name="' + id + '"' + (fd.tall ? ' class="is-tall"' : '') + req + desc + '></textarea>';
     else input = '<input type="' + fd.type + '" id="' + id + '" name="' + id + '"' + req + desc +
       (fd.auto ? ' autocomplete="' + fd.auto + '"' : '') + (fd.placeholder ? ' placeholder="' + esc(fd.placeholder) + '"' : '') +
       (fd.min != null ? ' min="' + fd.min + '"' : '') + (fd.max != null ? ' max="' + fd.max + '"' : '') +
