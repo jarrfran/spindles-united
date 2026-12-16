@@ -20,7 +20,7 @@
       f('email', 'Email', { req: true, auto: 'email' }),
       f('tel', 'Phone', { auto: 'tel' }),
       f('number', 'Age', { req: true, small: true, min: 14, max: 60 }),
-      f('text', 'City of residence during summer', { help: 'Spindles is based in Cohoes, NY.' })
+      f('text', 'City of residence during summer', { help: 'Spindles plays in Waterford, NY.' })
     ] },
     { title: 'Your football', fields: [
       f('checks', 'Position(s)', { req: true, options: POSITIONS, wide: true }),
