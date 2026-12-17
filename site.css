@@ -1381,3 +1381,20 @@ html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-news
 @media (hover:hover) and (pointer:fine){.su-tkl-arrow:hover,.su-ticker-lite .su-tk-item:hover{background:#ffffff0d}}
 .su-ticker-lite .su-tk-item:active{background:#ffffff14}
 .su-roster-page .su-roster-toolbar label{color:#e9e9ea!important}
+
+/* About: each founder in their own card; team photo framed on the squad */
+.su-founder-grid article{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e6e9;border-radius:20px;padding:10px;transition:border-color .2s ease,transform .25s cubic-bezier(.23,1,.32,1)}
+.su-founder-grid img{border-radius:12px!important;object-position:center 22%}
+.su-founder-grid article>div{display:flex;flex-direction:column;flex:1;padding:20px 14px 14px!important}
+.su-founder-grid article>div>p:not(.su-club-eyebrow){font-size:13px!important;line-height:1.6!important;margin:0 0 18px!important}
+.su-founder-grid h3{margin-bottom:8px}
+.su-founder-grid .su-owner-email{margin-top:auto;padding-top:14px;border-top:1px solid #ececef;font-size:13px;color:#161616;overflow-wrap:anywhere}
+@media (hover:hover) and (pointer:fine){.su-founder-grid article:hover{border-color:#cfd0d5;transform:translateY(-2px)}.su-founder-grid .su-owner-email:hover{color:#d21f2b}}
+.su-about-team img{object-position:center 66%}
+@media(max-width:680px){
+ .su-founder-grid article{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;padding:10px}
+ .su-founder-grid article>div{padding:4px 6px 4px 0!important}
+ .su-founder-grid .su-owner-email{padding-top:10px}
+ .su-founder-grid article>div>p:not(.su-club-eyebrow){margin:0 0 10px!important}
+ .su-about-team img{aspect-ratio:16/9!important;object-position:center 60%}
+}
