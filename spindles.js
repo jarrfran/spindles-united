@@ -105,7 +105,10 @@
      A post tagged "Video" whose body holds a YouTube video plays a muted clip from a random point in the
      middle of the video behind its hero slide; it rewinds to that point while the slide is hidden. The featured image shows until it plays. */
   // len = video length in seconds, so the clip can start straight at its random point (no seek, one buffer)
-  var HERO_VIDEOS = { '/news/2026-spindles-recap': { id: 'fYVEUpYHzfE', len: 389 } };
+  // clip = our own short muted cut of the video (assets/home/<clip>-720.mp4, -480.mp4, -poster.jpg). It starts at once,
+  // where the YouTube preview took seconds. Posts without a clip still fall back to the YouTube preview.
+  var HERO_VIDEOS = { '/news/2026-spindles-recap': { id: 'fYVEUpYHzfE', len: 389, clip: 'recap-hero', clipLen: 26 } };
+  function heroClip(p) { var v = HERO_VIDEOS[(p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '')]; return v && v.clip ? v : null; }
   function postVideo(p) {
     var path = (p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '');
     if (HERO_VIDEOS[path]) return HERO_VIDEOS[path].id;
@@ -125,10 +128,24 @@
     return ytReady;
   }
   function heroVideo(slide, on) {
-    var box = slide.querySelector('.su-slide-yt');
-    if (!box) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var save = navigator.connection && navigator.connection.saveData;
+    var clip = slide.querySelector('.su-slide-clip');
+    if (clip) {
+      if (reduce || save) return; // the poster frame stays
+      clearTimeout(clip._suOff);
+      if (on) {
+        if (!clip.getAttribute('src')) clip.src = clip.getAttribute('data-src');
+        clip.muted = true;
+        var pl = clip.play(); if (pl && pl.catch) pl.catch(function () {});
+      } else if (clip.getAttribute('src')) {
+        // let the slide fade out, then rewind so it starts from the top next time
+        clip._suOff = setTimeout(function () { try { clip.pause(); clip.currentTime = 0; } catch (e) {} }, 900);
+      }
+      return;
+    }
+    var box = slide.querySelector('.su-slide-yt');
+    if (!box) return;
     if (reduce || save) { slide.classList.add('su-yt-fallback'); return; }
     var st = box._su || (box._su = {});
     if (!on) { if (st.ready) try { st.player.pauseVideo(); setTimeout(function () { try { st.player.seekTo(st.start, true); st.player.pauseVideo(); } catch (e) {} }, 1000); } catch (e) {} return; }
@@ -165,8 +182,9 @@
   }
 
   function videoLen(p) { var v = HERO_VIDEOS[(p.fullUrl || '').replace(/^https?:\/\/[^/]+/, '')]; return v && v.len || ''; }
-  // Home page: warm up YouTube while the news feed loads, so the hero clip starts sooner
-  if (location.pathname === '/' || document.querySelector('[data-su="home"]')) {
+  // Warm up YouTube only when a hero slide still uses its preview (posts with their own clip don't need it)
+  function warmYT() {
+    if (warmYT.done) return; warmYT.done = true;
     ['https://www.youtube-nocookie.com', 'https://www.youtube.com', 'https://i.ytimg.com'].forEach(function (h) {
       var l = document.createElement('link'); l.rel = 'preconnect'; l.href = h; document.head.appendChild(l);
     });
@@ -198,6 +216,8 @@
         el.setAttribute('aria-hidden', on ? 'false' : 'true');
         el.querySelectorAll('a').forEach(function (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); });
         heroVideo(el, on);
+        // start fetching the clip while the slide before it is showing
+        if (i === (idx + 1) % s.length) { var nextClip = el.querySelector('.su-slide-clip'); if (nextClip && !nextClip.getAttribute('src') && !reduce && !(navigator.connection && navigator.connection.saveData)) { nextClip.preload = 'auto'; nextClip.src = nextClip.getAttribute('data-src'); } }
       });
       d.forEach(function (el, i) {
         el.classList.remove('is-active');
@@ -242,8 +262,11 @@
         slidesBox.innerHTML = posts.map(function (p, i) {
           var cat = (p.categories && p.categories[0]) || 'News';
           var photo = p.assetUrl ? '<img class="su-slide-img" src="' + p.assetUrl + '?format=2500w" alt=""' + (i ? ' loading="lazy"' : '') + '>' : '';
-          var yt = postVideo(p);
-          if (yt) photo = '<img class="su-slide-img su-slide-fallback" src="' + IMG + 'e4f24197-c744-4342-b3db-ba27f1fc9449/8-9-2026-match-185.jpg?format=2500w" alt="" loading="lazy"><div class="su-slide-yt" data-yt="' + yt + '" data-len="' + videoLen(p) + '" aria-hidden="true"></div>';
+          var yt = postVideo(p), hc = heroClip(p);
+          if (hc) {
+            var conn = navigator.connection && navigator.connection.effectiveType, small = /(^|-)(2g|3g)$/.test(conn || '');
+            photo = '<video class="su-slide-img su-slide-clip" muted loop playsinline preload="none" disableremoteplayback tabindex="-1" aria-hidden="true" data-yt="' + yt + '" poster="' + BASE + 'assets/home/' + hc.clip + '-poster.jpg" data-src="' + BASE + 'assets/home/' + hc.clip + (small ? '-480' : '-720') + '.mp4"></video>';
+          } else if (yt) photo = '<img class="su-slide-img su-slide-fallback" src="' + IMG + 'e4f24197-c744-4342-b3db-ba27f1fc9449/8-9-2026-match-185.jpg?format=2500w" alt="" loading="lazy"><div class="su-slide-yt" data-yt="' + yt + '" data-len="' + videoLen(p) + '" aria-hidden="true"></div>';
           return '<article class="su-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + n + '">' + photo +
             '<div class="su-slide-inner su-wrap"><div class="su-slide-copy">' +
             '<p class="su-slide-meta"><span class="su-tag">' + esc(cat) + '</span><time>' + fmtDate(p) + '</time></p>' +
@@ -253,8 +276,10 @@
             '</div>' + mwHTML(slugDate(p.fullUrl)) + '</div></article>';
         }).join('');
         dotsBox.innerHTML = posts.map(function (p, i) {
-          return '<button class="su-dot' + (postVideo(p) ? ' su-dot-long' : '') + '" type="button" aria-label="Story ' + (i + 1) + ': ' + esc(shortTitle(p.fullUrl, p.title)) + '"><span class="su-dot-fill"></span></button>';
+          var dc = heroClip(p);
+          return '<button class="su-dot' + (postVideo(p) ? ' su-dot-long' : '') + '"' + (dc && dc.clipLen ? ' style="--su-dot-time:' + dc.clipLen + 's"' : '') + ' type="button" aria-label="Story ' + (i + 1) + ': ' + esc(shortTitle(p.fullUrl, p.title)) + '"><span class="su-dot-fill"></span></button>';
         }).join('');
+        if (slidesBox.querySelector('.su-slide-yt')) warmYT();
         go(0);
       }
     };
@@ -556,7 +581,7 @@
             if(!recap)return;
             if(!recap.parentElement.classList.contains('su-hero-actions')){var actions=document.createElement('div');actions.className='su-hero-actions';recap.before(actions);actions.appendChild(recap);}
             recap.classList.remove('su-btn-solid');recap.classList.add('su-btn-line');
-            var yt=slide.querySelector('.su-slide-yt');
+            var yt=slide.querySelector('.su-slide-yt,.su-slide-clip');
             if(yt&&!slide.querySelector('.su-hero-watch')){var wv=document.createElement('a');wv.className='su-btn su-btn-solid su-hero-watch';wv.href='https://www.youtube.com/watch?v='+yt.getAttribute('data-yt');wv.textContent='Watch the Video';wv.target='_blank';wv.rel='noopener';if(slide.getAttribute('aria-hidden')==='true')wv.tabIndex=-1;recap.after(wv);}
             var dt=slugDate(recap.getAttribute('href')),match;
             Object.keys(archive.schedules).some(function(y){match=archive.schedules[y].matches.find(function(m){return m.date===dt;});return !!match;});
