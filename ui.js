@@ -34,7 +34,13 @@ document.addEventListener('click',function(e){
  }
  if(active&&!active.contains(e.target))close();
 });
-function close(){if(!active)return;active.classList.remove('is-open');active.querySelector('button').setAttribute('aria-expanded','false');active=null;}
+// Open menus float in the browser's top layer (popover), so they sit above everything without lifting the
+// page header over the cards that overlap it. Browsers without popover keep the old in-place menu.
+var canFloat=typeof HTMLElement!=='undefined'&&HTMLElement.prototype.hasOwnProperty('showPopover');
+function placeMenu(wrap){var list=wrap.querySelector('.su-select-menu'),r=wrap.querySelector('.su-select-trigger').getBoundingClientRect();var below=innerHeight-r.bottom,h=Math.min(list.scrollHeight||280,280)+8,up=below<h&&r.top>below;list.style.left=Math.round(r.left)+'px';list.style.width=Math.round(r.width)+'px';list.style.top=up?'auto':Math.round(r.bottom+8)+'px';list.style.bottom=up?Math.round(innerHeight-r.top+8)+'px':'auto';list.classList.toggle('is-up',up);}
+function followMenu(){if(active&&active._suFloat)placeMenu(active);}
+addEventListener('scroll',followMenu,{passive:true,capture:true});addEventListener('resize',followMenu);
+function close(){if(!active)return;var wrap=active;wrap.classList.remove('is-open');wrap.querySelector('button').setAttribute('aria-expanded','false');active=null;if(wrap._suFloat){var list=wrap.querySelector('.su-select-menu');clearTimeout(wrap._suHide);wrap._suHide=setTimeout(function(){if(!wrap.classList.contains('is-open'))try{list.hidePopover();}catch(e){}},240);}}
 function enhance(select){
  if(select.dataset.suSelect||select.multiple||select.size>1)return;
  select.dataset.suSelect='true';
@@ -49,7 +55,7 @@ function enhance(select){
   list.innerHTML='';Array.from(select.options).forEach(function(option,index){var item=document.createElement('span');item.className='su-select-option';item.id=list.id+'-'+index;item.setAttribute('role','option');item.setAttribute('aria-selected',String(option.selected));item.textContent=option.text;item.dataset.index=index;item.setAttribute('aria-disabled',String(option.disabled));list.appendChild(item);});
  }
  function highlight(index){var items=list.children;index=Math.max(0,Math.min(items.length-1,index));Array.from(items).forEach(function(el,i){el.classList.toggle('is-highlighted',i===index);});button.dataset.highlight=index;button.setAttribute('aria-activedescendant',items[index].id);var top=items[index].offsetTop,bottom=top+items[index].offsetHeight;if(top<list.scrollTop)list.scrollTop=top;else if(bottom>list.scrollTop+list.clientHeight)list.scrollTop=bottom-list.clientHeight;}
- function open(){menuScrollY=scrollY;if(active!==wrap)close();active=wrap;wrap.classList.add('is-open');button.setAttribute('aria-expanded','true');highlight(select.selectedIndex);}
+ function open(){menuScrollY=scrollY;if(active!==wrap)close();active=wrap;if(canFloat){clearTimeout(wrap._suHide);if(!list.hasAttribute('popover'))list.setAttribute('popover','manual');wrap._suFloat=true;placeMenu(wrap);try{if(!list.matches(':popover-open'))list.showPopover();}catch(e){wrap._suFloat=false;}void list.offsetWidth;}wrap.classList.add('is-open');button.setAttribute('aria-expanded','true');highlight(select.selectedIndex);}
  function choose(index){if(select.options[index].disabled)return;select.selectedIndex=index;sync();close();button.focus({preventScroll:true});select.dispatchEvent(new Event('change',{bubbles:true}));if(window.SUKeepView)window.SUKeepView(menuScrollY);}
  button.addEventListener('click',function(){active===wrap?close():open();});
  button.addEventListener('keydown',function(e){
