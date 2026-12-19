@@ -5,7 +5,7 @@
  * Deployed as a web app (Execute as: Me, Who has access: Anyone). The contact page's contact.js posts each submission here.
  * Every kind of message comes here: player interest, sponsors, volunteers and general questions.
  * Each submission:
- *   1. is added as a new row on the "Responses" tab, newest at the bottom, with Status "New" and its Reason(s)
+ *   1. is added as a new row at the top of the "Responses" tab (newest first), with Status "New" and its Reason(s)
  *   2. is emailed to everyone in NOTIFY, with Reply-To set to the person who wrote in
  *
  * setup() lays out and styles the Responses tab. Run it once from the editor (it's safe to run again).
@@ -94,7 +94,14 @@ function setup() {
   });
   sh.setConditionalFormatRules(rules);
   sh.setTabColor(RED);
+  sortNewestFirst_(sh);
   ss.setActiveSheet(sh);
+}
+
+/* Newest submission first. setup() runs this; rows without a real date sort to the bottom. */
+function sortNewestFirst_(sh) {
+  var last = lastDataRow_(sh);
+  if (last > 2) sh.getRange(2, 1, last - 1, COLUMNS.length).sort({ column: 1, ascending: false });
 }
 
 function doPost(e) {
@@ -122,8 +129,13 @@ function doPost(e) {
       var extra = fields.filter(function (f) { return !COLUMNS.some(function (c) { return c.h === f.label; }); })
         .map(function (f) { return f.label + ': ' + f.value; }).join('\n');
       if (extra) row[row.length - 1] = clean_(extra);
-      var next = Math.max(2, lastDataRow_(sh) + 1);
-      sh.getRange(next, 1, 1, row.length).setValues([row]);
+      // newest submission goes at the top, right under the header
+      var had = lastDataRow_(sh) >= 2;
+      sh.insertRowBefore(2);
+      var src = sh.getRange(had ? 3 : 4, 1, 1, row.length), dst = sh.getRange(2, 1, 1, row.length);
+      src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+      src.copyTo(dst, SpreadsheetApp.CopyPasteType.PASTE_DATA_VALIDATION, false);
+      dst.setValues([row]);
     } finally {
       lock.releaseLock();
     }
