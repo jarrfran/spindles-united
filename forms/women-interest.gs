@@ -91,7 +91,7 @@ function setup() {
   ss.setActiveSheet(sh);
 }
 
-/* Newest submission first. setup() runs this; rows without a real date sort to the bottom. */
+/* Newest submission first, by the Submitted column. setup() runs this. */
 function sortNewestFirst_(sh) {
   var last = lastDataRow_(sh);
   if (last > 2) sh.getRange(2, 1, last - 1, COLUMNS.length).sort({ column: 1, ascending: false });
