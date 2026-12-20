@@ -219,24 +219,71 @@
       "verifiedOn": "2026-10-25",
       "kind": "competition",
       "note": "Explicitly confirmed in the Best Defender announcement."
+    },
+    {
+      "season": 2026,
+      "player": "Luca Grestini",
+      "award": "Best Young Player",
+      "sourceUrl": "https://www.instagram.com/spindlesunited/p/DfqMQWFHz9O/",
+      "verified": true,
+      "verifiedOn": "2026-12-20",
+      "kind": "season",
+      "note": "Club's first Best Young Player award; most votes among Spindles U-21 players."
+    },
+    {
+      "season": 2026,
+      "player": "Anders Trestick",
+      "award": "Best Forward",
+      "sourceUrl": "https://www.instagram.com/spindlesunited/p/DgL2GbVjUV6/",
+      "verified": true,
+      "verifiedOn": "2026-12-20",
+      "kind": "season",
+      "note": "Player voted. Led the club in goals (7), assists (4) and G+A (11)."
+    },
+    {
+      "season": 2026,
+      "player": "Zeidane Adjei",
+      "award": "Best Goal",
+      "sourceUrl": "https://www.instagram.com/spindlesunited/reel/Dgyfl0Gtggk/",
+      "verified": true,
+      "verifiedOn": "2026-12-20",
+      "kind": "season",
+      "note": "Long-range strike in the 3-2 win at Sacandaga Lakers (MW5); public vote."
+    },
+    {
+      "season": 2026,
+      "player": "Matt Rabadi",
+      "award": "Best Player",
+      "sourceUrl": "https://www.instagram.com/spindlesunited/p/Dg_a3-4Dbop/",
+      "verified": true,
+      "verifiedOn": "2026-12-20",
+      "kind": "season",
+      "note": "Scored the opener in both playoff wins; 5 goals in 8 appearances."
+    },
+    {
+      "season": 2026,
+      "player": "Matt Rabadi",
+      "award": "UPL Mr. Playoffs",
+      "sourceUrl": "https://www.instagram.com/spindlesunited/p/Dg_a3-4Dbop/",
+      "verified": true,
+      "verifiedOn": "2026-12-20",
+      "kind": "competition",
+      "note": "League award: the only UPL player to score in both playoff matches, scoring the winner in each."
     }
   ],
   "research": {
-    "reviewedOn": "2026-10-25",
+    "reviewedOn": "2026-12-20",
     "source": "Club Instagram captions and award graphics reviewed in the user-authorized signed-in Chrome session.",
-    "coverage": "Public club posts from October 2026 back through the 2023 postseason.",
+    "coverage": "Public club posts from December 2026 back through the 2023 postseason.",
     "excluded": "Icarus nominations are not wins. Individual season awards are separate from match-by-match Man of the Match records.",
     "pendingAnnouncements": [
       {
         "season": 2026,
         "awards": [
-          "Best Forward",
-          "Best Player",
-          "Best Goal",
           "Best Celebration"
         ],
         "sourceUrl": "https://www.instagram.com/spindlesunited/p/DcdzJW5sl5v/",
-        "reason": "Club owner confirmed on 2026-10-25 that the remaining 2026 awards have not yet been announced.",
+        "reason": "Best Forward, Best Player and Best Goal were announced Nov 25 to Dec 15, 2026. No Best Celebration announcement found on Instagram as of Dec 20, 2026.",
         "status": "not-yet-announced"
       }
     ]

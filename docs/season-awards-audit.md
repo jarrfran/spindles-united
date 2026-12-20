@@ -1,6 +1,6 @@
 # Verified Spindles individual awards
 
-Reviewed October 25, 2026 using the club’s signed-in Instagram archive. Winners are recorded when an announcement, award graphic, or direct club-owner confirmation identifies them. The list contains 21 season-award recipient records and one competition award.
+Reviewed October 25, 2026 (updated December 20, 2026) using the club’s signed-in Instagram archive. Winners are recorded when an announcement, award graphic, or direct club-owner confirmation identifies them. The list contains 21 season-award recipient records and one competition award.
 
 ## 2023
 
@@ -36,10 +36,15 @@ Reviewed October 25, 2026 using the club’s signed-in Instagram archive. Winner
 - **Best Defender — Dan Crook**. [Announcement](https://www.instagram.com/spindlesunited/p/DdaVaInjZkY/). Player voted.
 - **Best Midfielder — Marcos Lopez**. [Announcement](https://www.instagram.com/spindlesunited/p/DeCNaoAlYbA/). Player voted.
 - **UPL Cup Final MVP — Dan Crook**. [Announcement](https://www.instagram.com/spindlesunited/p/DdaVaInjZkY/). Explicitly confirmed in the Best Defender announcement.
+- **Best Young Player — Luca Grestini**. [Announcement](https://www.instagram.com/spindlesunited/p/DfqMQWFHz9O/). First award of its kind; most votes among U-21 players.
+- **Best Forward — Anders Trestick**. [Announcement](https://www.instagram.com/spindlesunited/p/DgL2GbVjUV6/). Player voted.
+- **Best Goal — Zeidane Adjei**. [Announcement](https://www.instagram.com/spindlesunited/reel/Dgyfl0Gtggk/). Long-range strike at Sacandaga Lakers (3-2 win, MW5); public vote.
+- **Best Player — Matt Rabadi**. [Announcement](https://www.instagram.com/spindlesunited/p/Dg_a3-4Dbop/). Scored the opener in both playoff wins.
+- **UPL Mr. Playoffs — Matt Rabadi**. [Announcement](https://www.instagram.com/spindlesunited/p/Dg_a3-4Dbop/). League award, confirmed in the Best Player announcement.
 
 ## Gaps and exclusions
 
-- The 2026 overview lists Best Forward, Best Player, Best Goal, and Best Celebration; the club owner confirmed these have not yet been announced (October 25, 2026). Best Midfielder was separately announced, although absent from that overview.
+- The 2026 overview also listed Best Celebration. Best Forward, Best Player and Best Goal were announced between November 25 and December 15, 2026; no Best Celebration winner had been announced as of December 20, 2026.
 - 2023 Icarus Manager, Community and Goal nominations and 2024 Icarus Community/Goal nominations are excluded from wins.
 - Match-by-match Man of the Match remains in its existing profile section.
 - No 2022 awards have been added; the review covered the requested 2023–2026 programme.
