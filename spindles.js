@@ -574,6 +574,9 @@
 
       var hero = root.querySelector('#su-hero');
       var carousel = hero ? heroCarousel(hero) : null;
+      /* Keep the built-in slides hidden until the live News posts arrive, so the old fallback story never flashes. */
+      var showHero = function () { if (hero) hero.classList.remove('is-pending'); };
+      setTimeout(showHero, 4000);
       if(hero)getClubArchive().then(function(archive){
         function updateHero(){
           hero.querySelectorAll('.su-slide').forEach(function(slide){
@@ -625,12 +628,13 @@
 
       /* --- Hero (5 newest) + Latest news grid (next 4) from the Squarespace News blog --- */
       var grid = root.querySelector('#su-news-grid');
-      if (!window.fetch) return;
+      if (!window.fetch) { showHero(); return; }
       fetch('/news?format=json', { credentials: 'same-origin' })
         .then(function (r) { if (!r.ok) throw 0; return r.json(); })
         .then(function (data) {
           var items = (data && data.items) || [];
           if (carousel && items.length >= 3) carousel.render(items.slice(0, 5));
+          showHero();
           var rest = items.slice(5, 9);
           if (grid && rest.length) {
             grid.innerHTML = rest.map(function (p) {
@@ -642,7 +646,7 @@
             }).join('');
           }
         })
-        .catch(function () { /* keep fallback items */ });
+        .catch(function () { /* keep fallback items */ showHero(); });
     }
   };
 
