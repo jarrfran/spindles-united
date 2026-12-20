@@ -275,17 +275,6 @@
     "reviewedOn": "2026-12-20",
     "source": "Club Instagram captions and award graphics reviewed in the user-authorized signed-in Chrome session.",
     "coverage": "Public club posts from December 2026 back through the 2023 postseason.",
-    "excluded": "Icarus nominations are not wins. Individual season awards are separate from match-by-match Man of the Match records.",
-    "pendingAnnouncements": [
-      {
-        "season": 2026,
-        "awards": [
-          "Best Celebration"
-        ],
-        "sourceUrl": "https://www.instagram.com/spindlesunited/p/DcdzJW5sl5v/",
-        "reason": "Best Forward, Best Player and Best Goal were announced Nov 25 to Dec 15, 2026. No Best Celebration announcement found on Instagram as of Dec 20, 2026.",
-        "status": "not-yet-announced"
-      }
-    ]
+    "excluded": "Icarus nominations are not wins. Individual season awards are separate from match-by-match Man of the Match records."
   }
 }

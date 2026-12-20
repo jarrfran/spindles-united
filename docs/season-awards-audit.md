@@ -44,7 +44,7 @@ Reviewed October 25, 2026 (updated December 20, 2026) using the club’s signed-
 
 ## Gaps and exclusions
 
-- The 2026 overview also listed Best Celebration. Best Forward, Best Player and Best Goal were announced between November 25 and December 15, 2026; no Best Celebration winner had been announced as of December 20, 2026.
+- The 2026 overview also listed Best Celebration; the club owner confirmed on December 20, 2026 that it will not be awarded.
 - 2023 Icarus Manager, Community and Goal nominations and 2024 Icarus Community/Goal nominations are excluded from wins.
 - Match-by-match Man of the Match remains in its existing profile section.
 - No 2022 awards have been added; the review covered the requested 2023–2026 programme.
