@@ -25,7 +25,7 @@ Proud, local, disciplined. Floodlit grass at dusk, red shirts, the matchday prog
 - Where the crest's lettering is too small to read, use the badge.
 - The crest's shield border is two greens split down the middle. That's the design, not a mistake.
 - Don't redraw, recolor, stretch or approximate a logo. If a version is missing, ask.
-- The live site's pages and match data still load the crest from Squarespace. New work should use the local files.
+- The site's pages and match data load the crest from `assets/brand/crest.svg`. The logo in the Squarespace header is set in Squarespace.
 
 ## Type
 | Use | Font | Setting |

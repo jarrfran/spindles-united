@@ -41,6 +41,9 @@
   })();
   var IMG = 'https://images.squarespace-cdn.com/content/v1/6702f19a9e93b178e9d17b01/';
 
+  /* Squarespace resizes its own images with ?format=; an SVG needs no resizing, and one plain URL means one download */
+  function sized(src, w) { return /\.svg$/.test(src) ? src : src + '?format=' + w; }
+
   var archiveReady, archiveBase;
   function getClubArchive(force) {
     if (!archiveReady) archiveReady = Promise.all([
@@ -54,7 +57,7 @@
   /* 2026 schedule (from /schedule): date -> [opponent, spindles goals, opponent goals, home?, competition, kickoff] */
   var SCHED = {"2026-05-17": ["Mohawk City FC", 0, 1, false, "UPL Matchweek 1", "Sun, May 17 · 6pm"], "2026-05-22": ["Collar City FC", 0, 1, false, "UPL Matchweek 2", "Fri, May 22 · 7pm"], "2026-05-29": ["Patroon United", 1, 0, true, "UPL Matchweek 3", "Fri, May 29 · 7:15pm"], "2026-06-07": ["United Soccer Group", 1, 0, true, "UPL Matchweek 4", "Sun, Jun 7 · 6pm"], "2026-06-14": ["Sacandaga Lakers", 3, 2, false, "UPL Matchweek 5", "Sun, Jun 14 · 2pm"], "2026-06-19": ["Mohawk City FC", 1, 2, true, "UPL Matchweek 6", "Fri, Jun 19 · 7:15pm"], "2026-06-28": ["Collar City FC", 1, 1, true, "UPL Matchweek 7", "Sun, Jun 28 · 6pm"], "2026-07-12": ["Patroon United", 4, 1, false, "UPL Matchweek 8", "Sun, Jul 12 · 4pm"], "2026-07-17": ["United Soccer Group", 2, 2, false, "UPL Matchweek 9", "Fri, Jul 17 · 6:30pm"], "2026-07-26": ["Sacandaga Lakers", 5, 0, true, "UPL Matchweek 10", "Sun, Jul 26 · 6pm"], "2026-08-02": ["United Soccer Group", 2, 0, true, "UPL Semi-Final", "Sun, Aug 2 · 4pm"], "2026-08-09": ["Patroon United", 2, 0, true, "UPL Final", "Sun, Aug 9 · 6pm"]};
   /* team -> [short name, crest] */
-  var TEAMS = {"Spindles United": ["Spindles", "cbc79c09-185c-45df-b925-f429573953b9/Full-logo-new.png"], "Mohawk City FC": ["Mohawk City", "92d88561-7c3f-4f10-854b-e4e021f05d17/mohawk-low.png"], "Collar City FC": ["Collar City", "8e857a58-a781-4ec8-b1bc-fadc67a44d99/collar-low.png"], "Patroon United": ["Patroon", "3788360b-37f3-41aa-9052-88e7648bc80a/patroon-low.png"], "United Soccer Group": ["USG", "bdfd0d5b-433f-4129-aebe-5ff0a86df3ad/usg-low.png"], "Sacandaga Lakers": ["Lakers", "58224db6-2b8e-4c64-9f5d-8a231961c0d8/lakers-low.png"]};
+  var TEAMS = {"Spindles United": ["Spindles", "https://jarrfran.github.io/spindles-united/assets/brand/crest.svg"], "Mohawk City FC": ["Mohawk City", "92d88561-7c3f-4f10-854b-e4e021f05d17/mohawk-low.png"], "Collar City FC": ["Collar City", "8e857a58-a781-4ec8-b1bc-fadc67a44d99/collar-low.png"], "Patroon United": ["Patroon", "3788360b-37f3-41aa-9052-88e7648bc80a/patroon-low.png"], "United Soccer Group": ["USG", "bdfd0d5b-433f-4129-aebe-5ff0a86df3ad/usg-low.png"], "Sacandaga Lakers": ["Lakers", "58224db6-2b8e-4c64-9f5d-8a231961c0d8/lakers-low.png"]};
   /* Short hero headlines per post; the full blog title shows underneath */
   var SHORT = {"/news/2026-spindles-recap": "The 2026 Recap", "/news/8-9-2026-match": "Champions of Upstate", "/news/8-2-2026-match": "Back in the Final", "/news/7-26-2026-match": "Five Past the Lakers", "/news/7-17-2026-match": "A Point in the Push", "/news/7-12-2026-match": "Four Past the Leaders", "/news/6-28-2026-match": "Points Shared at Home", "/news/6-19-2026-match": "First Home Defeat", "/news/6-14-2026-match": "Last-Minute Winner", "/news/6-7-2026-match": "Another 1–0 at Home", "/news/5-29-2026-match": "Nine Men, First Win", "/news/5-22-2026-match": "Battle Across the Hudson", "/news/5-17-2026-match": "A Tough UPL Debut"};
 
@@ -69,7 +72,7 @@
   }
   function teamHTML(name, cls) {
     var t = TEAMS[name];
-    return '<span class="' + cls + '"><img src="' + IMG + t[1] + '?format=300w" alt=""><span>' + esc(t[0]) + '</span></span>';
+    return '<span class="' + cls + '"><img src="' + sized(/^https:/.test(t[1]) ? t[1] : IMG + t[1], '300w') + '" alt=""><span>' + esc(t[0]) + '</span></span>';
   }
   /* Match widget for a recap slide — mirrors match_widget() in build.py */
   function mwHTML(date) {
@@ -346,7 +349,7 @@
         var label = m.note || m.competition.replace(/UPL |CDSL /g, '').replace('Matchweek ', 'MW ');
         var winner = m.winner || (m.homeScore != null && m.awayScore != null && m.homeScore !== m.awayScore ? (m.homeScore > m.awayScore ? 'home' : 'away') : null);
         function row(side) {
-          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '" data-side="' + side + '"><span class="su-tk-name">' + esc(m[side]) + '</span><img src="' + esc(m[side + 'Crest']) + '?format=100w" alt=""><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
+          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '" data-side="' + side + '"><span class="su-tk-name">' + esc(m[side]) + '</span><img src="' + esc(sized(m[side + 'Crest'], '100w')) + '" alt=""><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
         }
         var spoken = m.homeScore == null ? 'No contest' : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
         return '<a class="su-tk-item" href="' + esc(m.url) + '" aria-label="' + esc(spoken + '. ' + (m.note || '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
@@ -384,7 +387,7 @@
         var label = m.note || m.competition.replace(/UPL |CDSL /g, '').replace('Matchweek ', 'MW ');
         var winner = m.winner || (m.homeScore != null && m.awayScore != null && m.homeScore !== m.awayScore ? (m.homeScore > m.awayScore ? 'home' : 'away') : null);
         function row(side) {
-          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '"><img src="' + esc(m[side + 'Crest']) + '?format=100w" alt=""><span class="su-tk-name" title="' + esc(m[side]) + '">' + esc(abbr(m[side])) + '</span><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
+          return '<span class="su-tk-team' + (winner && winner !== side ? ' is-loser' : '') + '"><img src="' + esc(sized(m[side + 'Crest'], '100w')) + '" alt=""><span class="su-tk-name" title="' + esc(m[side]) + '">' + esc(abbr(m[side])) + '</span><b class="su-tk-goals">' + esc(m[side + 'Score'] == null ? '–' : m[side + 'Score']) + '</b></span>';
         }
         var spoken = m.homeScore == null ? 'No contest: ' + m.home + ' vs ' + m.away : m.home + ' ' + m.homeScore + ', ' + m.away + ' ' + m.awayScore;
         return '<a class="su-tk-item" href="' + esc(m.scheduleUrl) + '" aria-label="' + esc(spoken + (m.note ? '. ' + m.note : '')) + '"><span class="su-tk-card-head"><time datetime="' + esc(m.date) + '">' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</time><span>' + esc(label) + '</span></span><span class="su-tk-match">' + row('home') + row('away') + '</span></a>';
