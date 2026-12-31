@@ -1405,3 +1405,11 @@ html :is(.su-site,.su-contact-native,.su-wf-card,.sqs-block-form,.sqs-block-news
 .su-select-menu[popover]{position:fixed;inset:auto;margin:0;height:auto;max-height:280px;min-width:0;color:#25272b;background:#fff;border:1px solid #dfe1e5;padding:6px;overflow:auto}
 .su-select-menu[popover].is-up{transform-origin:bottom}
 .su-select:not(.is-open) .su-select-menu[popover].is-up{transform:translateY(8px) scale(.98)}
+
+/* Numbers tables inside News posts (Code Block: <table class="su-story-table">) */
+.su-story-table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e4e4e7;border-radius:18px;overflow:hidden;font:400 16px/1.45 var(--su-body);color:#171717;font-variant-numeric:tabular-nums}
+.su-story-table th,.su-story-table td{padding:14px 20px;border:0;border-bottom:1px solid #ececef;text-align:left;vertical-align:top}
+.su-story-table tr:last-child>*{border-bottom:0}
+.su-story-table tbody th{width:38%;font-weight:400;color:#525252;background:#fafafa}
+.su-story-table td{font-weight:700}
+@media(max-width:680px){.su-story-table{font-size:15px}.su-story-table th,.su-story-table td{padding:12px 14px}}
