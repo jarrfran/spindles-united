@@ -78,6 +78,12 @@ Neutrals are true grays. No cream, beige, brown, taupe or gold. Green and red al
 - Rallying line: "Up the Spins".
 - News categories: Match Recaps for match reports, Club News for everything else.
 
+## News posts
+- The post title is the only large heading. Every section heading in the body is Heading 4, in title case.
+- Every section has a photo, straight under its heading.
+- Number roundups are a table, not a bullet list: a Code Block with `<table class="su-story-table">`.
+- The featured image is a photo no other post or page already uses.
+
 ## Photos
 - Real club photography only. The join page uses 2026 season photos.
 - The women's page uses supporter and matchday scenes, not portraits of the men's players.
